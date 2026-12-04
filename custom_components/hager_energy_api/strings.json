@@ -1,0 +1,777 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hager Energy API",
+        "description": "Create a personal API client in the customer portal ({portal}) and enter client ID and secret. The secret is only shown once in the portal and is stored in Home Assistant only.",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Client secret"
+        }
+      },
+      "installation": {
+        "title": "Select installation",
+        "description": "This API client has access to several installations. Each installation is added as its own entry.",
+        "data": {
+          "installation_id": "Installation"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "The Hager Energy API rejected the stored credentials (client deleted or renewed in the portal {portal}). Enter a valid client ID and secret.",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Client secret"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Client ID or secret rejected.",
+      "cannot_connect": "The Hager Energy API could not be reached.",
+      "no_installations": "This client has no access to any installation.",
+      "installation_not_accessible": "This client has no access to the configured installation."
+    },
+    "abort": {
+      "already_configured": "All installations of this client are already set up.",
+      "reauth_successful": "Credentials updated."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pv_power": {
+        "name": "PV power"
+      },
+      "production": {
+        "name": "Total production"
+      },
+      "external_production": {
+        "name": "External production"
+      },
+      "grid_power": {
+        "name": "Grid power"
+      },
+      "grid_import": {
+        "name": "Grid import"
+      },
+      "grid_export": {
+        "name": "Grid feed-in"
+      },
+      "consumption": {
+        "name": "Total consumption"
+      },
+      "house_consumption": {
+        "name": "House consumption"
+      },
+      "direct_consumption": {
+        "name": "Direct PV consumption"
+      },
+      "battery_power": {
+        "name": "Battery power"
+      },
+      "battery_charge": {
+        "name": "Battery charging"
+      },
+      "battery_discharge": {
+        "name": "Battery discharging"
+      },
+      "battery_soc": {
+        "name": "Battery state of charge"
+      },
+      "measured_at": {
+        "name": "Last measurement"
+      },
+      "live_station_power": {
+        "name": "Charging station {station} power"
+      },
+      "live_station_solar_power": {
+        "name": "Charging station {station} solar power"
+      },
+      "live_meter_power": {
+        "name": "Meter {meter} power"
+      },
+      "pv_forecast_today": {
+        "name": "PV forecast today"
+      },
+      "pv_forecast_tomorrow": {
+        "name": "PV forecast tomorrow"
+      },
+      "pv_forecast_day_after_tomorrow": {
+        "name": "PV forecast day after tomorrow"
+      },
+      "pv_forecast_remaining_today": {
+        "name": "PV forecast remaining today"
+      },
+      "pv_forecast_current_hour": {
+        "name": "PV forecast current hour"
+      },
+      "price_current": {
+        "name": "Electricity price"
+      },
+      "price_min_today": {
+        "name": "Electricity price minimum today"
+      },
+      "price_max_today": {
+        "name": "Electricity price maximum today"
+      },
+      "installed_pv_capacity": {
+        "name": "Installed PV capacity"
+      },
+      "grid_connection_power": {
+        "name": "Grid connection power"
+      },
+      "fuse_current_rating": {
+        "name": "Main fuse rating"
+      },
+      "feed_in_limit": {
+        "name": "Grid feed-in limit"
+      },
+      "installation_status": {
+        "name": "Installation status",
+        "state": {
+          "ok": "OK",
+          "incomplete": "Incomplete",
+          "error": "Error"
+        }
+      },
+      "installation_date": {
+        "name": "Installation date"
+      },
+      "consumption_forecast_today": {
+        "name": "Consumption forecast today (AI360)"
+      },
+      "consumption_forecast_remaining_today": {
+        "name": "Consumption forecast remaining today (AI360)"
+      },
+      "meas_power": {
+        "name": "Power"
+      },
+      "meas_phase_power": {
+        "name": "Power L{phase}"
+      },
+      "meas_battery_power": {
+        "name": "Battery power"
+      },
+      "meas_soc": {
+        "name": "State of charge"
+      },
+      "meas_pv_string_power": {
+        "name": "PV string {string} power"
+      },
+      "meas_pv_string_voltage": {
+        "name": "PV string {string} voltage"
+      },
+      "meas_output_power": {
+        "name": "AC output power"
+      },
+      "meas_output_phase_power": {
+        "name": "AC output power L{phase}"
+      },
+      "meas_output_phase_voltage": {
+        "name": "AC voltage L{phase}"
+      },
+      "meas_max_power": {
+        "name": "Maximum power"
+      },
+      "meas_min_power": {
+        "name": "Minimum power"
+      },
+      "meas_active_phases": {
+        "name": "Active phases"
+      },
+      "meas_grid_power": {
+        "name": "Grid power"
+      },
+      "meas_grid_phase_power": {
+        "name": "Grid power L{phase}"
+      },
+      "meas_additional_meter_power": {
+        "name": "Additional meter {meter} power"
+      },
+      "meas_measured_at": {
+        "name": "Last measurement"
+      },
+      "device_status": {
+        "name": "Status",
+        "state": {
+          "ok": "OK",
+          "warning": "Warning",
+          "error": "Error",
+          "unknown": "Unknown"
+        }
+      },
+      "device_pairing_state": {
+        "name": "Pairing state",
+        "state": {
+          "required": "Pairing required",
+          "not_required": "Not required",
+          "paired": "Paired"
+        }
+      },
+      "device_installation_date": {
+        "name": "Installation date"
+      },
+      "device_capacity": {
+        "name": "Capacity"
+      },
+      "device_max_charge_power": {
+        "name": "Maximum charge power"
+      },
+      "device_max_discharge_power": {
+        "name": "Maximum discharge power"
+      },
+      "device_grid_charge_mode": {
+        "name": "Grid charging mode",
+        "state": {
+          "none": "Off",
+          "price_limit": "Price limit",
+          "ai": "AI"
+        }
+      },
+      "device_ac_power": {
+        "name": "Nominal AC power"
+      },
+      "device_phases": {
+        "name": "Phases"
+      },
+      "device_charge_mode": {
+        "name": "Charge mode",
+        "state": {
+          "immediate": "Immediate",
+          "sunmode": "Sun mode"
+        }
+      },
+      "device_meter_type": {
+        "name": "Meter type",
+        "state": {
+          "grid": "Grid",
+          "production": "Production",
+          "consumption": "Consumption",
+          "production_and_consumption": "Production and consumption",
+          "farm": "Farm",
+          "external": "External",
+          "consumption_external": "External consumption",
+          "production_external": "External production",
+          "undefined": "Undefined"
+        }
+      },
+      "emergency_status": {
+        "name": "Emergency power status",
+        "state": {
+          "not_possible": "Not possible",
+          "active": "Ready",
+          "not_active": "Not active",
+          "not_available": "Not available",
+          "island_state": "Island operation"
+        }
+      },
+      "emergency_reserve": {
+        "name": "Emergency power reserve"
+      },
+      "emergency_delay": {
+        "name": "Emergency power delay"
+      },
+      "emergency_start_charge_power": {
+        "name": "Emergency charging start power"
+      },
+      "emergency_max_charge_power": {
+        "name": "Emergency maximum charge power"
+      },
+      "emergency_reserved_capacity": {
+        "name": "Emergency charging capacity"
+      },
+      "station_charge_mode": {
+        "name": "Charge mode",
+        "state": {
+          "normal": "Normal",
+          "sunmode": "Sun mode"
+        }
+      },
+      "station_mode": {
+        "name": "Operating mode",
+        "state": {
+          "energy_management_controlled": "Energy manager controlled",
+          "standalone": "Standalone"
+        }
+      },
+      "session_energy": {
+        "name": "Last session energy"
+      },
+      "session_solar_energy": {
+        "name": "Last session solar energy"
+      },
+      "session_discharged_energy": {
+        "name": "Last session discharged energy"
+      },
+      "session_cost": {
+        "name": "Last session cost"
+      },
+      "session_status": {
+        "name": "Last session status",
+        "state": {
+          "active": "Active",
+          "completed": "Completed",
+          "invalid": "Invalid",
+          "pending": "Pending",
+          "reservation": "Reservation"
+        }
+      },
+      "session_start": {
+        "name": "Last session start"
+      },
+      "session_end": {
+        "name": "Last session end"
+      },
+      "ocpp_authentication": {
+        "name": "OCPP authentication",
+        "state": {
+          "no_authentication": "None",
+          "basic": "Username/password",
+          "certificate": "Certificate"
+        }
+      },
+      "connector_charging_state": {
+        "name": "Connector {connector} charging state",
+        "state": {
+          "charging": "Charging",
+          "ev_connected": "Vehicle connected",
+          "suspended_ev": "Paused by vehicle",
+          "suspended_evse": "Paused by charging station",
+          "idle": "Idle"
+        }
+      },
+      "connector_status": {
+        "name": "Connector {connector} status",
+        "state": {
+          "available": "Available",
+          "occupied": "Occupied",
+          "reserved": "Reserved",
+          "unavailable": "Unavailable",
+          "faulted": "Fault"
+        }
+      },
+      "energy_pv_production_today": {
+        "name": "PV production today"
+      },
+      "energy_pv_production_month": {
+        "name": "PV production this month"
+      },
+      "energy_pv_production_year": {
+        "name": "PV production this year"
+      },
+      "energy_pv_production_total": {
+        "name": "PV production total"
+      },
+      "energy_production_today": {
+        "name": "Total production today"
+      },
+      "energy_production_month": {
+        "name": "Total production this month"
+      },
+      "energy_production_year": {
+        "name": "Total production this year"
+      },
+      "energy_production_total": {
+        "name": "Total production total"
+      },
+      "energy_external_production_today": {
+        "name": "External production today"
+      },
+      "energy_external_production_month": {
+        "name": "External production this month"
+      },
+      "energy_external_production_year": {
+        "name": "External production this year"
+      },
+      "energy_external_production_total": {
+        "name": "External production total"
+      },
+      "energy_consumption_today": {
+        "name": "Consumption today"
+      },
+      "energy_consumption_month": {
+        "name": "Consumption this month"
+      },
+      "energy_consumption_year": {
+        "name": "Consumption this year"
+      },
+      "energy_consumption_total": {
+        "name": "Consumption total"
+      },
+      "energy_direct_consumption_today": {
+        "name": "Direct PV consumption today"
+      },
+      "energy_direct_consumption_month": {
+        "name": "Direct PV consumption this month"
+      },
+      "energy_direct_consumption_year": {
+        "name": "Direct PV consumption this year"
+      },
+      "energy_direct_consumption_total": {
+        "name": "Direct PV consumption total"
+      },
+      "energy_grid_consumption_today": {
+        "name": "Grid import today"
+      },
+      "energy_grid_consumption_month": {
+        "name": "Grid import this month"
+      },
+      "energy_grid_consumption_year": {
+        "name": "Grid import this year"
+      },
+      "energy_grid_consumption_total": {
+        "name": "Grid import total"
+      },
+      "energy_grid_feed_in_today": {
+        "name": "Grid feed-in today"
+      },
+      "energy_grid_feed_in_month": {
+        "name": "Grid feed-in this month"
+      },
+      "energy_grid_feed_in_year": {
+        "name": "Grid feed-in this year"
+      },
+      "energy_grid_feed_in_total": {
+        "name": "Grid feed-in total"
+      },
+      "energy_battery_charge_today": {
+        "name": "Battery charge today"
+      },
+      "energy_battery_charge_month": {
+        "name": "Battery charge this month"
+      },
+      "energy_battery_charge_year": {
+        "name": "Battery charge this year"
+      },
+      "energy_battery_charge_total": {
+        "name": "Battery charge total"
+      },
+      "energy_battery_discharge_today": {
+        "name": "Battery discharge today"
+      },
+      "energy_battery_discharge_month": {
+        "name": "Battery discharge this month"
+      },
+      "energy_battery_discharge_year": {
+        "name": "Battery discharge this year"
+      },
+      "energy_battery_discharge_total": {
+        "name": "Battery discharge total"
+      }
+    },
+    "binary_sensor": {
+      "emergency_island": {
+        "name": "Emergency power operation"
+      },
+      "emergency_one_phase_start": {
+        "name": "Emergency power on single-phase failure"
+      },
+      "emergency_charging_allowed": {
+        "name": "Charging allowed in emergency power"
+      },
+      "ocpp_secure_profile": {
+        "name": "OCPP security profile"
+      },
+      "ocpp_allow_local_charge": {
+        "name": "OCPP local charging allowed"
+      }
+    },
+    "number": {
+      "feed_in_limit_set": {
+        "name": "Set grid feed-in limit"
+      }
+    },
+    "button": {
+      "start_charging": {
+        "name": "Connector {connector} start charging"
+      },
+      "stop_charging": {
+        "name": "Connector {connector} stop charging"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "Writing to the Hager Energy API failed: {error}"
+    },
+    "read_failed": {
+      "message": "Reading from the Hager Energy API failed: {error}"
+    },
+    "entry_not_loaded": {
+      "message": "The selected Hager Energy API entry is not loaded."
+    },
+    "confirm_required": {
+      "message": "This action changes your installation. Set 'confirm' to true to run it."
+    },
+    "feed_in_incomplete": {
+      "message": "For a percentage limit, 'percentage' and 'based_on' are required."
+    },
+    "ocpp_credentials_missing": {
+      "message": "Authentication type 'basic' requires username and password."
+    }
+  },
+  "services": {
+    "set_feed_in_limit": {
+      "name": "Set grid feed-in limit",
+      "description": "Sets or removes the grid feed-in limit. The limit can be a requirement of your grid operator.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Hager Energy API entry (installation)."
+        },
+        "limit_type": {
+          "name": "Limit type",
+          "description": "Percentage limit or no limit."
+        },
+        "percentage": {
+          "name": "Percentage",
+          "description": "Limit in percent (0–100)."
+        },
+        "based_on": {
+          "name": "Based on",
+          "description": "Reference value of the percentage."
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": "Must be true – this action changes your installation."
+        }
+      }
+    },
+    "start_charging": {
+      "name": "Start charging",
+      "description": "Starts a charging session (endpoint marked 'coming soon' by Hager).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Hager Energy API entry (installation)."
+        },
+        "charging_station_id": {
+          "name": "Charging station ID",
+          "description": "ID of the charging station (see attribute station_id)."
+        },
+        "connector_id": {
+          "name": "Connector ID",
+          "description": "ID of the connector."
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": "Must be true – this action changes your installation."
+        }
+      }
+    },
+    "stop_charging": {
+      "name": "Stop charging",
+      "description": "Stops the active charging session (endpoint marked 'coming soon' by Hager).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Hager Energy API entry (installation)."
+        },
+        "charging_station_id": {
+          "name": "Charging station ID",
+          "description": "ID of the charging station (see attribute station_id)."
+        },
+        "connector_id": {
+          "name": "Connector ID",
+          "description": "ID of the connector."
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": "Must be true – this action changes your installation."
+        }
+      }
+    },
+    "set_ocpp_connection": {
+      "name": "Set OCPP connection",
+      "description": "Sets the OCPP backend of a standalone wallbox (not connected to an energy manager).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Hager Energy API entry (installation)."
+        },
+        "charging_station_id": {
+          "name": "Charging station ID",
+          "description": "ID of the charging station (see attribute station_id)."
+        },
+        "uri": {
+          "name": "Server URI",
+          "description": "ws:// or wss:// address of the OCPP central system."
+        },
+        "authentication_type": {
+          "name": "Authentication",
+          "description": "How the wallbox authenticates."
+        },
+        "secure_profile": {
+          "name": "Security profile",
+          "description": "Validate the server certificate."
+        },
+        "allow_local_charge": {
+          "name": "Allow local charging",
+          "description": "Accept local RFID authorizations."
+        },
+        "username": {
+          "name": "Username",
+          "description": "Only for authentication 'basic'."
+        },
+        "password": {
+          "name": "Password",
+          "description": "Only for authentication 'basic'. Not logged."
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": "Must be true – this action changes your installation."
+        }
+      }
+    },
+    "delete_ocpp_connection": {
+      "name": "Delete OCPP connection",
+      "description": "Deletes the OCPP connection parameters of a standalone wallbox. Cannot be undone.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Hager Energy API entry (installation)."
+        },
+        "charging_station_id": {
+          "name": "Charging station ID",
+          "description": "ID of the charging station (see attribute station_id)."
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": "Must be true – this action changes your installation."
+        }
+      }
+    },
+    "get_energy_history": {
+      "name": "Get energy history",
+      "description": "Returns the energy values of a period as response data.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Hager Energy API entry (installation)."
+        },
+        "period": {
+          "name": "Period",
+          "description": "daily, weekly, monthly, yearly or total."
+        },
+        "value": {
+          "name": "Value",
+          "description": "YYYY-MM-DD, YYYY-Www, YYYY-MM or YYYY (not for total)."
+        },
+        "resolution": {
+          "name": "Resolution",
+          "description": "Only for daily and monthly."
+        }
+      }
+    },
+    "get_device_measurement_history": {
+      "name": "Get device measurement history",
+      "description": "Returns historical measurements of a device (default: last 24 hours).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Hager Energy API entry (installation)."
+        },
+        "device_type": {
+          "name": "Device type",
+          "description": "Type as in the API device list."
+        },
+        "device_id": {
+          "name": "Device ID",
+          "description": "ID as in the API device list (attribute device_id)."
+        },
+        "start": {
+          "name": "From",
+          "description": "Start of the period."
+        },
+        "end": {
+          "name": "To",
+          "description": "End of the period."
+        }
+      }
+    },
+    "get_charging_sessions": {
+      "name": "Get charging sessions",
+      "description": "Returns charging sessions as response data.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Hager Energy API entry (installation)."
+        },
+        "charging_station_id": {
+          "name": "Charging station ID",
+          "description": "ID of the charging station (see attribute station_id)."
+        },
+        "status": {
+          "name": "Status",
+          "description": "Only sessions with this status."
+        },
+        "start": {
+          "name": "From",
+          "description": "Start of the period."
+        },
+        "end": {
+          "name": "To",
+          "description": "End of the period."
+        },
+        "max_items": {
+          "name": "Maximum number",
+          "description": "Upper limit of returned sessions."
+        }
+      }
+    }
+  },
+  "selector": {
+    "limit_type": {
+      "options": {
+        "limited_percentage": "Percentage limit",
+        "no_limit": "No limit"
+      }
+    },
+    "based_on": {
+      "options": {
+        "pv_capacity": "Installed PV capacity",
+        "grid_connection_power": "Grid connection power"
+      }
+    },
+    "authentication_type": {
+      "options": {
+        "no_authentication": "None",
+        "basic": "Username/password",
+        "certificate": "Certificate"
+      }
+    },
+    "period": {
+      "options": {
+        "daily": "Day",
+        "weekly": "Week",
+        "monthly": "Month",
+        "yearly": "Year",
+        "total": "Total"
+      }
+    },
+    "resolution": {
+      "options": {
+        "quarterHourly": "15 minutes",
+        "hourly": "Hourly",
+        "daily": "Daily"
+      }
+    },
+    "device_type": {
+      "options": {
+        "home_power_station": "Home power station",
+        "inverter": "Inverter",
+        "meter": "Meter",
+        "battery": "Battery",
+        "charging_station": "Charging station"
+      }
+    },
+    "session_status": {
+      "options": {
+        "active": "Active",
+        "completed": "Completed",
+        "invalid": "Invalid",
+        "pending": "Pending",
+        "reservation": "Reservation"
+      }
+    }
+  }
+}

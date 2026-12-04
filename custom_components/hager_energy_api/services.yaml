@@ -1,0 +1,219 @@
+set_feed_in_limit:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: hager_energy_api
+    limit_type:
+      required: true
+      selector:
+        select:
+          options:
+            - limited_percentage
+            - no_limit
+          translation_key: limit_type
+    percentage:
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          unit_of_measurement: "%"
+    based_on:
+      selector:
+        select:
+          options:
+            - pv_capacity
+            - grid_connection_power
+          translation_key: based_on
+    confirm:
+      required: true
+      selector:
+        boolean:
+start_charging:
+  fields: &charging_fields
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: hager_energy_api
+    charging_station_id:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 9999999999
+          mode: box
+    connector_id:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 9999999999
+          mode: box
+    confirm:
+      required: true
+      selector:
+        boolean:
+stop_charging:
+  fields: *charging_fields
+set_ocpp_connection:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: hager_energy_api
+    charging_station_id:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 9999999999
+          mode: box
+    uri:
+      required: true
+      selector:
+        text:
+          type: url
+    authentication_type:
+      required: true
+      selector:
+        select:
+          options:
+            - no_authentication
+            - basic
+            - certificate
+          translation_key: authentication_type
+    secure_profile:
+      required: true
+      selector:
+        boolean:
+    allow_local_charge:
+      required: true
+      selector:
+        boolean:
+    username:
+      selector:
+        text:
+    password:
+      selector:
+        text:
+          type: password
+    confirm:
+      required: true
+      selector:
+        boolean:
+delete_ocpp_connection:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: hager_energy_api
+    charging_station_id:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 9999999999
+          mode: box
+    confirm:
+      required: true
+      selector:
+        boolean:
+get_energy_history:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: hager_energy_api
+    period:
+      required: true
+      selector:
+        select:
+          options:
+            - daily
+            - weekly
+            - monthly
+            - yearly
+            - total
+          translation_key: period
+    value:
+      example: "2026-12-04"
+      selector:
+        text:
+    resolution:
+      selector:
+        select:
+          options:
+            - quarterHourly
+            - hourly
+            - daily
+          translation_key: resolution
+get_device_measurement_history:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: hager_energy_api
+    device_type:
+      required: true
+      selector:
+        select:
+          options:
+            - home_power_station
+            - inverter
+            - meter
+            - battery
+            - charging_station
+          translation_key: device_type
+    device_id:
+      required: true
+      selector:
+        text:
+    start:
+      selector:
+        datetime:
+    end:
+      selector:
+        datetime:
+get_charging_sessions:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: hager_energy_api
+    charging_station_id:
+      selector:
+        number:
+          min: 0
+          max: 9999999999
+          mode: box
+    status:
+      selector:
+        select:
+          options:
+            - active
+            - completed
+            - invalid
+            - pending
+            - reservation
+          translation_key: session_status
+    start:
+      selector:
+        datetime:
+    end:
+      selector:
+        datetime:
+    max_items:
+      default: 50
+      selector:
+        number:
+          min: 1
+          max: 500
+          mode: box

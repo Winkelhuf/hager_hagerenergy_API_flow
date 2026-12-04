@@ -1,0 +1,20 @@
+# https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "chore(deps)"
+    # Let new action versions settle for 7 days before opening a PR (same as HA Core)
+    cooldown:
+      default-days: 7
+    groups:
+      # Bundle all minor/patch action updates into a single PR; major updates stay separate
+      github-actions:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch

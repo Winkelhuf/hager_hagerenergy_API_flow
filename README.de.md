@@ -1,0 +1,193 @@
+# Hager Energy API – Home-Assistant-Integration
+
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.12%2B-blue.svg)](https://www.home-assistant.io/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+🌐 [English](README.md) | **Deutsch**
+
+Home-Assistant-Integration für die **offizielle REST-API von Hager Energy / E3/DC** ([developer.hagerenergy.com](https://developer.hagerenergy.com)). Sie nutzt einen persönlichen API-Client aus dem Kundenportal und braucht **keinen Modbus-Zugang** – sie funktioniert für Hager-flow- und E3/DC-Anlagen.
+
+> [!NOTE]
+> Für den lokalen Zugriff per Modbus (alle 5 s, Zusatzzähler am Energiemanager, Wallbox-Steuerung) gibt es die getrennte Integration [ha-hager-flow](https://github.com/Winkelhuf/ha-hager-flow). Beide können parallel laufen.
+
+---
+
+## 📋 Funktionen
+
+- 📡 **Alle Endpunkte der API v1** – lesend als Entitäten bzw. Dienste, schreibend als Entitäten und Dienste mit Bestätigung.
+- ⚡ **Live-Energieflüsse** alle 30 s: PV, Netz (Bezug/Einspeisung), Batterie, Verbrauch, Hausverbrauch, je Ladestation und Zähler.
+- 🧩 **Ein Home-Assistant-Gerät je API-Gerät** (Hauskraftwerk, Wechselrichter, Batterie, Zähler, Ladestation) mit Messwerten, Status und Stammdaten.
+- 🔋 **Energie-Dashboard**: Energiezähler heute, Monat, Jahr und gesamt (`total_increasing`) direkt aus der API.
+- ☀️ **Prognosen**: PV-Prognose für heute, morgen, übermorgen; AI360-Verbrauchsprognose (nur mit AI360).
+- 💶 **Dynamische Strompreise** für heute und morgen, als Attribute diagrammfertig (z. B. ApexCharts).
+- 🆘 **Notstrom**: Status inkl. Inselbetrieb (alle 5 min), Reserve, Verzögerung, Laden im Notstrom.
+- 🚗 **Ladestationen** (E-Mobility, laut Hager „coming soon“): Lademodus, Zustand je Ladepunkt, letzter Ladevorgang, OCPP (eigenständige Wallboxen).
+- 🛡️ **Sicher**: feste HTTPS-Hosts, Secret wird nie geloggt oder angezeigt, Schreibzugriffe standardmäßig aus bzw. nur mit `confirm: true`.
+- 🌍 **Deutsch, Englisch, Französisch, Niederländisch**.
+
+---
+
+## 🚀 Installation
+
+### Über HACS (benutzerdefiniertes Repository)
+1. HACS → ⋮ → **Benutzerdefinierte Repositories** → `https://github.com/Winkelhuf/ha-hager-energy-api`, Typ **Integration**.
+2. **Hager Energy API** installieren und Home Assistant **neu starten**.
+
+### Manuell
+Den Ordner `custom_components/hager_energy_api` nach `/config/custom_components/` kopieren und Home Assistant neu starten.
+
+---
+
+## ⚙️ Einrichtung
+
+1. Im Kundenportal ([flow.hager.com/user](https://flow.hager.com/user) bzw. [my.e3dc.com/user](https://my.e3dc.com/user)) einen **persönlichen API-Client** anlegen. Das **Client-Secret** sofort aus dem Popup übernehmen – es wird nur einmal angezeigt (z. B. im Passwortmanager ablegen).
+2. **Einstellungen → Geräte & Dienste → Integration hinzufügen → Hager Energy API**.
+3. **Client-ID** und **Client-Secret** eintragen. Hat der Client Zugriff auf mehrere Anlagen, wählst du eine aus; jede weitere Anlage fügst du als eigenen Eintrag hinzu.
+
+Lehnt die API die Zugangsdaten später ab (Client im Portal gelöscht oder erneuert), fordert Home Assistant zur **erneuten Anmeldung** auf.
+
+---
+
+## 🔄 Abfrageintervalle
+
+| Daten | Intervall |
+|---|---|
+| Live-Energieflüsse, Messwerte aller Geräte | 30 s |
+| Ladestationen: Status (Ladevorgänge alle 5 min, OCPP stündlich) | 60 s |
+| Notstrom-Einstellungen und -Status | 5 min |
+| Energie heute + Gesamtzähler | 15 min |
+| AI360-Verbrauchsprognose | 15 min |
+| PV-Prognose, Strompreise, PV-Konfiguration, Anlagen-Stammdaten, Energie Monat/Jahr | 1 h |
+| Geräte- und Ladestationslisten | 6 h |
+
+Jede Teilabfrage ist einzeln abgesichert: Scheitert eine, behalten die anderen ihre Werte. Bei kurzen Störungen bleiben Live-Werte bis zu 2 Minuten, alles andere bis zu 3 Stunden auf dem letzten Stand. Fehler einzelner Abfragen stehen als Attribut `api_error` am Sensor und als Warnung im Protokoll.
+
+---
+
+## 📊 Entitäten
+
+### Gerät „Anlage“
+| Entität | Einheit | Hinweise |
+|---|---|---|
+| PV-Leistung, Erzeugung gesamt, Externe Erzeugung¹ | W | |
+| Netzleistung | W | > 0 Bezug, < 0 Einspeisung |
+| Netzbezug, Netzeinspeisung | W | aufgeteilt, immer ≥ 0 |
+| Verbrauch gesamt, Hausverbrauch, PV-Direktverbrauch | W | Hausverbrauch = Verbrauch − Ladestationen − Verbrauchszähler |
+| Batterieleistung, Batterie Ladung/Entladung, Batterie-Ladezustand | W / % | > 0 Laden, < 0 Entladen |
+| Ladestation *‹ID›* Leistung/Solarleistung, Zähler *‹ID›* Leistung | W | aus den Live-Energieflüssen |
+| *‹Wert›* heute / gesamt (PV-Erzeugung, Verbrauch, Netzbezug, Netzeinspeisung, Batterieladung/-entladung) | kWh | fürs Energie-Dashboard |
+| *‹Wert›* Monat / Jahr, Erzeugung gesamt, Externe Erzeugung, PV-Direktverbrauch | kWh | ¹ |
+| PV-Prognose heute/morgen/übermorgen, Rest heute, aktuelle Stunde | kWh / Wh | Attribut `forecast` |
+| Verbrauchsprognose heute / Rest heute (AI360) | kWh | nur mit AI360 |
+| Strompreis, Minimum/Maximum heute | EUR/kWh | Attribute `today`, `tomorrow`, `tariff`, `taxes`, `grid_fees` |
+| Installierte PV-Leistung, Netzanschlussleistung, Absicherung Hausanschluss, Einspeiselimit | W / A / % | Diagnose |
+| Anlagenstatus, Installationsdatum, Letzter Messwert | | Diagnose |
+| **Einspeiselimit setzen** | % | Number, ¹ – siehe [Schreibzugriffe](#-schreibzugriffe) |
+
+¹ standardmäßig deaktiviert
+
+### Je API-Gerät (Hauskraftwerk, Wechselrichter, Batterie, Zähler, Ladestation)
+- **Messwerte** – je nach Gerät: Leistung (gesamt, L1–L3¹), Batterieleistung, Ladezustand, PV-String-Leistung/-Spannung¹, AC-Ausgangsleistung/-Spannung je Phase¹, Netzleistung, Zusatzzähler, min./max. Leistung¹, aktive Phasen¹.
+- **Stammdaten** (Diagnose): Status, Kopplungsstatus, Installationsdatum, Kapazität, max. Lade-/Entladeleistung, Netzlade-Modus, AC-Nennleistung, Phasen, Lademodus, Zählertyp.
+- **Notstrom** (am zugehörigen Gerät): Notstromstatus, **Notstrombetrieb** (Binärsensor, an bei Inselbetrieb), Reserve, Verzögerung, Notstrom bei Ausfall einer Phase, Laden im Notstrom erlaubt, Start-/Maximalleistung, Ladekapazität.
+
+### Je Ladestation (E-Mobility)
+Lademodus, Betriebsart, Ladezustand und Status je Ladepunkt, letzter Ladevorgang (Energie, Solarenergie, entladene Energie¹, Kosten, Status, Beginn, Ende), OCPP-Authentifizierung/-Sicherheitsprofil/lokales Laden (nur eigenständige Wallboxen), Buttons **Laden starten/stoppen**¹.
+
+Entitäten entstehen nur für Daten, die die API für deine Anlage tatsächlich liefert. Neue Geräte erscheinen automatisch (Geräteliste alle 6 h).
+
+---
+
+## ✍️ Schreibzugriffe
+
+| Funktion | Entität | Dienst |
+|---|---|---|
+| Einspeiselimit (Prozent oder kein Limit) | Number „Einspeiselimit setzen“¹ | `hager_energy_api.set_feed_in_limit` |
+| Laden starten / stoppen | Buttons je Ladepunkt¹ | `start_charging`, `stop_charging` |
+| OCPP-Verbindung setzen | – | `set_ocpp_connection` |
+| OCPP-Verbindung löschen | – | `delete_ocpp_connection` |
+
+Alle schreibenden Dienste verlangen **`confirm: true`** – ohne ausdrückliche Bestätigung wird nichts gesendet.
+
+> [!WARNING]
+> Das **Einspeiselimit** kann eine Vorgabe deines Netzbetreibers sein (z. B. 60-/70-%-Regel oder Einspeisevertrag). Ändere es nur, wenn du das darfst. **OCPP-Verbindung löschen** trennt eine eigenständige Wallbox von ihrem Backend und lässt sich nicht rückgängig machen. Die E-Mobility-Endpunkte sind bei Hager noch als „coming soon“ markiert.
+
+## 🔎 Lesende Dienste
+
+Liefern die Rohdaten der API als Antwort (Entwicklerwerkzeuge → Aktionen → „Antwort zurückgeben“ bzw. `response_variable` in Skripten):
+
+| Dienst | Inhalt |
+|---|---|
+| `get_energy_history` | Energiewerte eines Tages, einer Woche, eines Monats, Jahres oder gesamt, optional mit Auflösung |
+| `get_device_measurement_history` | Messwert-Historie eines Geräts (Standard: letzte 24 h) |
+| `get_charging_sessions` | Ladevorgänge mit Filter nach Ladestation, Status und Zeitraum |
+
+Beispiel:
+
+```yaml
+action: hager_energy_api.get_energy_history
+data:
+  config_entry_id: "<Eintrag auswählen>"
+  period: monthly
+  value: "2026-12"
+  resolution: daily
+response_variable: energie
+```
+
+---
+
+## 📈 Diagramm-Beispiel (ApexCharts)
+
+```yaml
+type: custom:apexcharts-card
+graph_span: 2d
+span:
+  start: day
+header:
+  show: true
+  title: Strompreis
+series:
+  - entity: sensor.hager_energy_strompreis   # Entitäts-ID je nach Anlagenname anpassen
+    type: column
+    unit: EUR/kWh
+    data_generator: |
+      const all = [...(entity.attributes.today || []), ...(entity.attributes.tomorrow || [])];
+      return all.map(p => [new Date(p.start).getTime(), p.price]);
+```
+
+Die Listen `today`, `tomorrow` und `forecast` werden **nicht im Recorder** gespeichert.
+
+---
+
+## 🛡️ Sicherheit & Datenschutz
+
+- Angesprochen werden ausschließlich `auth.hagerenergy.com` und `api.hagerenergy.com`, immer per HTTPS. Die Adressen sind fest im Code und nicht konfigurierbar.
+- Das Client-Secret liegt nur im Konfigurationseintrag von Home Assistant, wird **nie geloggt** und in Formularen **nie angezeigt**. Access-Tokens (5 min gültig) liegen nur im Arbeitsspeicher.
+- Geräte-IDs aus der API werden geprüft bzw. URL-kodiert, bevor sie in eine Adresse kommen; aus API-Daten kann kein anderer Pfad entstehen.
+- Adresse, Besitzer und Benutzerdaten der Anlage werden **nicht** übernommen; die Benutzer-Endpunkte (`/users`) nutzt die Integration bewusst nicht.
+- OCPP-Benutzername und -Passwort werden weder angezeigt noch protokolliert; vom OCPP-Server wird nur Schema und Host angezeigt.
+- Der Diagnose-Download (Geräte & Dienste → Hager Energy API → ⋮) enthält die letzten Rohantworten je Endpunkt – Zugangsdaten, Adress- und Personendaten sind geschwärzt.
+- Ist das Secret in falsche Hände geraten: **Client im Portal löschen**, neuen anlegen, in Home Assistant neu anmelden.
+
+---
+
+## ⚠️ Bekannte Einschränkungen
+
+- Nur das **Produktivsystem** (`api.hagerenergy.com`) wird unterstützt.
+- **Hager-flow-Zusatzzähler** (Modbus RTU am Energiemanager) liefert die API derzeit nicht – das Datenmodell der API kennt nur Zähler am E3/DC-Wechselrichter (CAN-Bus). Für diese Zähler: [ha-hager-flow](https://github.com/Winkelhuf/ha-hager-flow) per Modbus.
+- Die **Einheit des Strompreises** dokumentiert Hager nicht; angenommen wird EUR/kWh (Netto, Steuern/Netzentgelte als Attribute).
+- **Abfragelimits** sind nicht dokumentiert; die Intervalle sind bewusst moderat.
+
+---
+
+## Mit KI entwickelt
+
+Dieses Repository wurde mit umfangreicher Unterstützung durch KI-Assistenten (Claude) entwickelt. Tests und Prüfungen erhöhen die Nachvollziehbarkeit, garantieren aber keine Fehlerfreiheit.
+
+## Haftungsausschluss
+
+Diese Integration steht in keiner Verbindung zu Hager oder E3/DC und wird von ihnen nicht unterstützt. Nutzung auf eigene Gefahr.
+
+## 📜 Lizenz
+
+MIT – siehe [LICENSE](LICENSE).

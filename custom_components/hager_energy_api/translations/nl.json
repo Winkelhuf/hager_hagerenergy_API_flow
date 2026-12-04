@@ -1,0 +1,777 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hager Energy API",
+        "description": "Maak in het klantenportaal ({portal}) een persoonlijke API-client aan en voer Client-ID en secret in. Het portaal toont het secret maar één keer; het wordt alleen in Home Assistant opgeslagen.",
+        "data": {
+          "client_id": "Client-ID",
+          "client_secret": "Client-secret"
+        }
+      },
+      "installation": {
+        "title": "Installatie kiezen",
+        "description": "Deze API-client heeft toegang tot meerdere installaties. Elke installatie wordt als eigen item toegevoegd.",
+        "data": {
+          "installation_id": "Installatie"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Opnieuw aanmelden",
+        "description": "De Hager Energy API heeft de opgeslagen gegevens geweigerd (client in het portaal {portal} verwijderd of vernieuwd). Voer een geldige Client-ID en secret in.",
+        "data": {
+          "client_id": "Client-ID",
+          "client_secret": "Client-secret"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Client-ID of secret geweigerd.",
+      "cannot_connect": "De Hager Energy API is niet bereikbaar.",
+      "no_installations": "Deze client heeft geen toegang tot een installatie.",
+      "installation_not_accessible": "Deze client heeft geen toegang tot de ingestelde installatie."
+    },
+    "abort": {
+      "already_configured": "Alle installaties van deze client zijn al ingesteld.",
+      "reauth_successful": "Inloggegevens bijgewerkt."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pv_power": {
+        "name": "PV-vermogen"
+      },
+      "production": {
+        "name": "Totale opwek"
+      },
+      "external_production": {
+        "name": "Externe opwek"
+      },
+      "grid_power": {
+        "name": "Netvermogen"
+      },
+      "grid_import": {
+        "name": "Netafname"
+      },
+      "grid_export": {
+        "name": "Teruglevering"
+      },
+      "consumption": {
+        "name": "Totaal verbruik"
+      },
+      "house_consumption": {
+        "name": "Huisverbruik"
+      },
+      "direct_consumption": {
+        "name": "Direct PV-verbruik"
+      },
+      "battery_power": {
+        "name": "Batterijvermogen"
+      },
+      "battery_charge": {
+        "name": "Batterij laden"
+      },
+      "battery_discharge": {
+        "name": "Batterij ontladen"
+      },
+      "battery_soc": {
+        "name": "Batterij laadtoestand"
+      },
+      "measured_at": {
+        "name": "Laatste meetwaarde"
+      },
+      "live_station_power": {
+        "name": "Laadpaal {station} vermogen"
+      },
+      "live_station_solar_power": {
+        "name": "Laadpaal {station} zonnevermogen"
+      },
+      "live_meter_power": {
+        "name": "Meter {meter} vermogen"
+      },
+      "pv_forecast_today": {
+        "name": "PV-prognose vandaag"
+      },
+      "pv_forecast_tomorrow": {
+        "name": "PV-prognose morgen"
+      },
+      "pv_forecast_day_after_tomorrow": {
+        "name": "PV-prognose overmorgen"
+      },
+      "pv_forecast_remaining_today": {
+        "name": "PV-prognose rest vandaag"
+      },
+      "pv_forecast_current_hour": {
+        "name": "PV-prognose huidig uur"
+      },
+      "price_current": {
+        "name": "Stroomprijs"
+      },
+      "price_min_today": {
+        "name": "Stroomprijs minimum vandaag"
+      },
+      "price_max_today": {
+        "name": "Stroomprijs maximum vandaag"
+      },
+      "installed_pv_capacity": {
+        "name": "Geïnstalleerd PV-vermogen"
+      },
+      "grid_connection_power": {
+        "name": "Aansluitvermogen"
+      },
+      "fuse_current_rating": {
+        "name": "Hoofdzekering"
+      },
+      "feed_in_limit": {
+        "name": "Terugleverlimiet"
+      },
+      "installation_status": {
+        "name": "Installatiestatus",
+        "state": {
+          "ok": "OK",
+          "incomplete": "Onvolledig",
+          "error": "Fout"
+        }
+      },
+      "installation_date": {
+        "name": "Installatiedatum"
+      },
+      "consumption_forecast_today": {
+        "name": "Verbruiksprognose vandaag (AI360)"
+      },
+      "consumption_forecast_remaining_today": {
+        "name": "Verbruiksprognose rest vandaag (AI360)"
+      },
+      "meas_power": {
+        "name": "Vermogen"
+      },
+      "meas_phase_power": {
+        "name": "Vermogen L{phase}"
+      },
+      "meas_battery_power": {
+        "name": "Batterijvermogen"
+      },
+      "meas_soc": {
+        "name": "Laadtoestand"
+      },
+      "meas_pv_string_power": {
+        "name": "PV-string {string} vermogen"
+      },
+      "meas_pv_string_voltage": {
+        "name": "PV-string {string} spanning"
+      },
+      "meas_output_power": {
+        "name": "AC-uitgangsvermogen"
+      },
+      "meas_output_phase_power": {
+        "name": "AC-uitgangsvermogen L{phase}"
+      },
+      "meas_output_phase_voltage": {
+        "name": "AC-spanning L{phase}"
+      },
+      "meas_max_power": {
+        "name": "Maximaal vermogen"
+      },
+      "meas_min_power": {
+        "name": "Minimaal vermogen"
+      },
+      "meas_active_phases": {
+        "name": "Actieve fasen"
+      },
+      "meas_grid_power": {
+        "name": "Netvermogen"
+      },
+      "meas_grid_phase_power": {
+        "name": "Netvermogen L{phase}"
+      },
+      "meas_additional_meter_power": {
+        "name": "Extra meter {meter} vermogen"
+      },
+      "meas_measured_at": {
+        "name": "Laatste meetwaarde"
+      },
+      "device_status": {
+        "name": "Status",
+        "state": {
+          "ok": "OK",
+          "warning": "Waarschuwing",
+          "error": "Fout",
+          "unknown": "Onbekend"
+        }
+      },
+      "device_pairing_state": {
+        "name": "Koppelstatus",
+        "state": {
+          "required": "Koppelen vereist",
+          "not_required": "Niet vereist",
+          "paired": "Gekoppeld"
+        }
+      },
+      "device_installation_date": {
+        "name": "Installatiedatum"
+      },
+      "device_capacity": {
+        "name": "Capaciteit"
+      },
+      "device_max_charge_power": {
+        "name": "Maximaal laadvermogen"
+      },
+      "device_max_discharge_power": {
+        "name": "Maximaal ontlaadvermogen"
+      },
+      "device_grid_charge_mode": {
+        "name": "Netlaadmodus",
+        "state": {
+          "none": "Uit",
+          "price_limit": "Prijslimiet",
+          "ai": "AI"
+        }
+      },
+      "device_ac_power": {
+        "name": "Nominaal AC-vermogen"
+      },
+      "device_phases": {
+        "name": "Fasen"
+      },
+      "device_charge_mode": {
+        "name": "Laadmodus",
+        "state": {
+          "immediate": "Direct",
+          "sunmode": "Zonmodus"
+        }
+      },
+      "device_meter_type": {
+        "name": "Metertype",
+        "state": {
+          "grid": "Net",
+          "production": "Opwek",
+          "consumption": "Verbruik",
+          "production_and_consumption": "Opwek en verbruik",
+          "farm": "Farm",
+          "external": "Extern",
+          "consumption_external": "Extern verbruik",
+          "production_external": "Externe opwek",
+          "undefined": "Niet gedefinieerd"
+        }
+      },
+      "emergency_status": {
+        "name": "Noodstroomstatus",
+        "state": {
+          "not_possible": "Niet mogelijk",
+          "active": "Gereed",
+          "not_active": "Niet actief",
+          "not_available": "Niet beschikbaar",
+          "island_state": "Eilandbedrijf"
+        }
+      },
+      "emergency_reserve": {
+        "name": "Noodstroomreserve"
+      },
+      "emergency_delay": {
+        "name": "Noodstroomvertraging"
+      },
+      "emergency_start_charge_power": {
+        "name": "Noodstroom startlaadvermogen"
+      },
+      "emergency_max_charge_power": {
+        "name": "Noodstroom maximaal laadvermogen"
+      },
+      "emergency_reserved_capacity": {
+        "name": "Noodstroom laadcapaciteit"
+      },
+      "station_charge_mode": {
+        "name": "Laadmodus",
+        "state": {
+          "normal": "Normaal",
+          "sunmode": "Zonmodus"
+        }
+      },
+      "station_mode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "energy_management_controlled": "Via energiemanager",
+          "standalone": "Zelfstandig"
+        }
+      },
+      "session_energy": {
+        "name": "Laatste laadsessie energie"
+      },
+      "session_solar_energy": {
+        "name": "Laatste laadsessie zonne-energie"
+      },
+      "session_discharged_energy": {
+        "name": "Laatste laadsessie ontladen energie"
+      },
+      "session_cost": {
+        "name": "Laatste laadsessie kosten"
+      },
+      "session_status": {
+        "name": "Laatste laadsessie status",
+        "state": {
+          "active": "Actief",
+          "completed": "Afgerond",
+          "invalid": "Ongeldig",
+          "pending": "In afwachting",
+          "reservation": "Reservering"
+        }
+      },
+      "session_start": {
+        "name": "Laatste laadsessie start"
+      },
+      "session_end": {
+        "name": "Laatste laadsessie einde"
+      },
+      "ocpp_authentication": {
+        "name": "OCPP-authenticatie",
+        "state": {
+          "no_authentication": "Geen",
+          "basic": "Gebruikersnaam/wachtwoord",
+          "certificate": "Certificaat"
+        }
+      },
+      "connector_charging_state": {
+        "name": "Connector {connector} laadstatus",
+        "state": {
+          "charging": "Laden",
+          "ev_connected": "Voertuig verbonden",
+          "suspended_ev": "Gepauzeerd door voertuig",
+          "suspended_evse": "Gepauzeerd door laadpaal",
+          "idle": "Inactief"
+        }
+      },
+      "connector_status": {
+        "name": "Connector {connector} status",
+        "state": {
+          "available": "Beschikbaar",
+          "occupied": "Bezet",
+          "reserved": "Gereserveerd",
+          "unavailable": "Niet beschikbaar",
+          "faulted": "Storing"
+        }
+      },
+      "energy_pv_production_today": {
+        "name": "PV-opwek vandaag"
+      },
+      "energy_pv_production_month": {
+        "name": "PV-opwek deze maand"
+      },
+      "energy_pv_production_year": {
+        "name": "PV-opwek dit jaar"
+      },
+      "energy_pv_production_total": {
+        "name": "PV-opwek totaal"
+      },
+      "energy_production_today": {
+        "name": "Totale opwek vandaag"
+      },
+      "energy_production_month": {
+        "name": "Totale opwek deze maand"
+      },
+      "energy_production_year": {
+        "name": "Totale opwek dit jaar"
+      },
+      "energy_production_total": {
+        "name": "Totale opwek totaal"
+      },
+      "energy_external_production_today": {
+        "name": "Externe opwek vandaag"
+      },
+      "energy_external_production_month": {
+        "name": "Externe opwek deze maand"
+      },
+      "energy_external_production_year": {
+        "name": "Externe opwek dit jaar"
+      },
+      "energy_external_production_total": {
+        "name": "Externe opwek totaal"
+      },
+      "energy_consumption_today": {
+        "name": "Verbruik vandaag"
+      },
+      "energy_consumption_month": {
+        "name": "Verbruik deze maand"
+      },
+      "energy_consumption_year": {
+        "name": "Verbruik dit jaar"
+      },
+      "energy_consumption_total": {
+        "name": "Verbruik totaal"
+      },
+      "energy_direct_consumption_today": {
+        "name": "Direct PV-verbruik vandaag"
+      },
+      "energy_direct_consumption_month": {
+        "name": "Direct PV-verbruik deze maand"
+      },
+      "energy_direct_consumption_year": {
+        "name": "Direct PV-verbruik dit jaar"
+      },
+      "energy_direct_consumption_total": {
+        "name": "Direct PV-verbruik totaal"
+      },
+      "energy_grid_consumption_today": {
+        "name": "Netafname vandaag"
+      },
+      "energy_grid_consumption_month": {
+        "name": "Netafname deze maand"
+      },
+      "energy_grid_consumption_year": {
+        "name": "Netafname dit jaar"
+      },
+      "energy_grid_consumption_total": {
+        "name": "Netafname totaal"
+      },
+      "energy_grid_feed_in_today": {
+        "name": "Teruglevering vandaag"
+      },
+      "energy_grid_feed_in_month": {
+        "name": "Teruglevering deze maand"
+      },
+      "energy_grid_feed_in_year": {
+        "name": "Teruglevering dit jaar"
+      },
+      "energy_grid_feed_in_total": {
+        "name": "Teruglevering totaal"
+      },
+      "energy_battery_charge_today": {
+        "name": "Batterijlading vandaag"
+      },
+      "energy_battery_charge_month": {
+        "name": "Batterijlading deze maand"
+      },
+      "energy_battery_charge_year": {
+        "name": "Batterijlading dit jaar"
+      },
+      "energy_battery_charge_total": {
+        "name": "Batterijlading totaal"
+      },
+      "energy_battery_discharge_today": {
+        "name": "Batterijontlading vandaag"
+      },
+      "energy_battery_discharge_month": {
+        "name": "Batterijontlading deze maand"
+      },
+      "energy_battery_discharge_year": {
+        "name": "Batterijontlading dit jaar"
+      },
+      "energy_battery_discharge_total": {
+        "name": "Batterijontlading totaal"
+      }
+    },
+    "binary_sensor": {
+      "emergency_island": {
+        "name": "Noodstroombedrijf"
+      },
+      "emergency_one_phase_start": {
+        "name": "Noodstroom bij uitval van één fase"
+      },
+      "emergency_charging_allowed": {
+        "name": "Laden toegestaan bij noodstroom"
+      },
+      "ocpp_secure_profile": {
+        "name": "OCPP-beveiligingsprofiel"
+      },
+      "ocpp_allow_local_charge": {
+        "name": "OCPP lokaal laden toegestaan"
+      }
+    },
+    "number": {
+      "feed_in_limit_set": {
+        "name": "Terugleverlimiet instellen"
+      }
+    },
+    "button": {
+      "start_charging": {
+        "name": "Connector {connector} laden starten"
+      },
+      "stop_charging": {
+        "name": "Connector {connector} laden stoppen"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "Schrijven via de Hager Energy API mislukt: {error}"
+    },
+    "read_failed": {
+      "message": "Lezen via de Hager Energy API mislukt: {error}"
+    },
+    "entry_not_loaded": {
+      "message": "Het gekozen Hager Energy API-item is niet geladen."
+    },
+    "confirm_required": {
+      "message": "Deze actie wijzigt je installatie. Zet 'confirm' op true om haar uit te voeren."
+    },
+    "feed_in_incomplete": {
+      "message": "Voor een procentuele limiet zijn 'percentage' en 'based_on' vereist."
+    },
+    "ocpp_credentials_missing": {
+      "message": "Authenticatie 'basic' vereist gebruikersnaam en wachtwoord."
+    }
+  },
+  "services": {
+    "set_feed_in_limit": {
+      "name": "Terugleverlimiet instellen",
+      "description": "Stelt de terugleverlimiet in of verwijdert die. De limiet kan een eis van je netbeheerder zijn.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installatie",
+          "description": "Hager Energy API-item (installatie)."
+        },
+        "limit_type": {
+          "name": "Type limiet",
+          "description": "Procentuele limiet of geen limiet."
+        },
+        "percentage": {
+          "name": "Percentage",
+          "description": "Limiet in procent (0–100)."
+        },
+        "based_on": {
+          "name": "Gebaseerd op",
+          "description": "Referentiewaarde van het percentage."
+        },
+        "confirm": {
+          "name": "Bevestigen",
+          "description": "Moet true zijn – deze actie wijzigt je installatie."
+        }
+      }
+    },
+    "start_charging": {
+      "name": "Laden starten",
+      "description": "Start een laadsessie (endpoint bij Hager nog 'coming soon').",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installatie",
+          "description": "Hager Energy API-item (installatie)."
+        },
+        "charging_station_id": {
+          "name": "Laadpaal-ID",
+          "description": "ID van de laadpaal (zie attribuut station_id)."
+        },
+        "connector_id": {
+          "name": "Connector-ID",
+          "description": "ID van de connector."
+        },
+        "confirm": {
+          "name": "Bevestigen",
+          "description": "Moet true zijn – deze actie wijzigt je installatie."
+        }
+      }
+    },
+    "stop_charging": {
+      "name": "Laden stoppen",
+      "description": "Stopt de actieve laadsessie (endpoint bij Hager nog 'coming soon').",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installatie",
+          "description": "Hager Energy API-item (installatie)."
+        },
+        "charging_station_id": {
+          "name": "Laadpaal-ID",
+          "description": "ID van de laadpaal (zie attribuut station_id)."
+        },
+        "connector_id": {
+          "name": "Connector-ID",
+          "description": "ID van de connector."
+        },
+        "confirm": {
+          "name": "Bevestigen",
+          "description": "Moet true zijn – deze actie wijzigt je installatie."
+        }
+      }
+    },
+    "set_ocpp_connection": {
+      "name": "OCPP-verbinding instellen",
+      "description": "Stelt de OCPP-backend in van een zelfstandige wallbox (niet aan een energiemanager).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installatie",
+          "description": "Hager Energy API-item (installatie)."
+        },
+        "charging_station_id": {
+          "name": "Laadpaal-ID",
+          "description": "ID van de laadpaal (zie attribuut station_id)."
+        },
+        "uri": {
+          "name": "Server-URI",
+          "description": "ws://- of wss://-adres van het OCPP-centraal systeem."
+        },
+        "authentication_type": {
+          "name": "Authenticatie",
+          "description": "Hoe de wallbox zich aanmeldt."
+        },
+        "secure_profile": {
+          "name": "Beveiligingsprofiel",
+          "description": "Servercertificaat controleren."
+        },
+        "allow_local_charge": {
+          "name": "Lokaal laden toestaan",
+          "description": "Lokale RFID-autorisaties accepteren."
+        },
+        "username": {
+          "name": "Gebruikersnaam",
+          "description": "Alleen bij authenticatie 'basic'."
+        },
+        "password": {
+          "name": "Wachtwoord",
+          "description": "Alleen bij 'basic'. Wordt niet gelogd."
+        },
+        "confirm": {
+          "name": "Bevestigen",
+          "description": "Moet true zijn – deze actie wijzigt je installatie."
+        }
+      }
+    },
+    "delete_ocpp_connection": {
+      "name": "OCPP-verbinding verwijderen",
+      "description": "Verwijdert de OCPP-verbindingsgegevens van een zelfstandige wallbox. Kan niet ongedaan worden gemaakt.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installatie",
+          "description": "Hager Energy API-item (installatie)."
+        },
+        "charging_station_id": {
+          "name": "Laadpaal-ID",
+          "description": "ID van de laadpaal (zie attribuut station_id)."
+        },
+        "confirm": {
+          "name": "Bevestigen",
+          "description": "Moet true zijn – deze actie wijzigt je installatie."
+        }
+      }
+    },
+    "get_energy_history": {
+      "name": "Energiehistorie ophalen",
+      "description": "Geeft de energiewaarden van een periode terug.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installatie",
+          "description": "Hager Energy API-item (installatie)."
+        },
+        "period": {
+          "name": "Periode",
+          "description": "daily, weekly, monthly, yearly of total."
+        },
+        "value": {
+          "name": "Waarde",
+          "description": "JJJJ-MM-DD, JJJJ-Www, JJJJ-MM of JJJJ (niet bij total)."
+        },
+        "resolution": {
+          "name": "Resolutie",
+          "description": "Alleen bij daily en monthly."
+        }
+      }
+    },
+    "get_device_measurement_history": {
+      "name": "Meethistorie van apparaat ophalen",
+      "description": "Geeft historische meetwaarden van een apparaat (standaard: laatste 24 uur).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installatie",
+          "description": "Hager Energy API-item (installatie)."
+        },
+        "device_type": {
+          "name": "Apparaattype",
+          "description": "Type volgens de apparatenlijst van de API."
+        },
+        "device_id": {
+          "name": "Apparaat-ID",
+          "description": "ID volgens de lijst (attribuut device_id)."
+        },
+        "start": {
+          "name": "Van",
+          "description": "Begin van de periode."
+        },
+        "end": {
+          "name": "Tot",
+          "description": "Einde van de periode."
+        }
+      }
+    },
+    "get_charging_sessions": {
+      "name": "Laadsessies ophalen",
+      "description": "Geeft laadsessies terug.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installatie",
+          "description": "Hager Energy API-item (installatie)."
+        },
+        "charging_station_id": {
+          "name": "Laadpaal-ID",
+          "description": "ID van de laadpaal (zie attribuut station_id)."
+        },
+        "status": {
+          "name": "Status",
+          "description": "Alleen sessies met deze status."
+        },
+        "start": {
+          "name": "Van",
+          "description": "Begin van de periode."
+        },
+        "end": {
+          "name": "Tot",
+          "description": "Einde van de periode."
+        },
+        "max_items": {
+          "name": "Maximaal aantal",
+          "description": "Maximaal aantal teruggegeven sessies."
+        }
+      }
+    }
+  },
+  "selector": {
+    "limit_type": {
+      "options": {
+        "limited_percentage": "Procentuele limiet",
+        "no_limit": "Geen limiet"
+      }
+    },
+    "based_on": {
+      "options": {
+        "pv_capacity": "Geïnstalleerd PV-vermogen",
+        "grid_connection_power": "Aansluitvermogen"
+      }
+    },
+    "authentication_type": {
+      "options": {
+        "no_authentication": "Geen",
+        "basic": "Gebruikersnaam/wachtwoord",
+        "certificate": "Certificaat"
+      }
+    },
+    "period": {
+      "options": {
+        "daily": "Dag",
+        "weekly": "Week",
+        "monthly": "Maand",
+        "yearly": "Jaar",
+        "total": "Totaal"
+      }
+    },
+    "resolution": {
+      "options": {
+        "quarterHourly": "15 minuten",
+        "hourly": "Per uur",
+        "daily": "Dagelijks"
+      }
+    },
+    "device_type": {
+      "options": {
+        "home_power_station": "Thuiscentrale",
+        "inverter": "Omvormer",
+        "meter": "Meter",
+        "battery": "Batterij",
+        "charging_station": "Laadpaal"
+      }
+    },
+    "session_status": {
+      "options": {
+        "active": "Actief",
+        "completed": "Afgerond",
+        "invalid": "Ongeldig",
+        "pending": "In afwachting",
+        "reservation": "Reservering"
+      }
+    }
+  }
+}

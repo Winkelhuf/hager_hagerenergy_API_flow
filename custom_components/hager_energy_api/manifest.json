@@ -1,0 +1,13 @@
+{
+  "domain": "hager_energy_api",
+  "name": "Hager Energy API",
+  "codeowners": ["@Winkelhuf"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/Winkelhuf/ha-hager-energy-api",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Winkelhuf/ha-hager-energy-api/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

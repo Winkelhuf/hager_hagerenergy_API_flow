@@ -1,0 +1,777 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hager Energy API",
+        "description": "Créez un client API personnel dans le portail client ({portal}) et saisissez le Client ID et le secret. Le secret n'est affiché qu'une fois dans le portail et n'est enregistré que dans Home Assistant.",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Secret client"
+        }
+      },
+      "installation": {
+        "title": "Choisir l'installation",
+        "description": "Ce client API a accès à plusieurs installations. Chaque installation est ajoutée comme entrée distincte.",
+        "data": {
+          "installation_id": "Installation"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Se reconnecter",
+        "description": "L'API Hager Energy a refusé les identifiants enregistrés (client supprimé ou renouvelé dans le portail {portal}). Saisissez un Client ID et un secret valides.",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Secret client"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Client ID ou secret refusé.",
+      "cannot_connect": "L'API Hager Energy est injoignable.",
+      "no_installations": "Ce client n'a accès à aucune installation.",
+      "installation_not_accessible": "Ce client n'a pas accès à l'installation configurée."
+    },
+    "abort": {
+      "already_configured": "Toutes les installations de ce client sont déjà configurées.",
+      "reauth_successful": "Identifiants mis à jour."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pv_power": {
+        "name": "Puissance PV"
+      },
+      "production": {
+        "name": "Production totale"
+      },
+      "external_production": {
+        "name": "Production externe"
+      },
+      "grid_power": {
+        "name": "Puissance réseau"
+      },
+      "grid_import": {
+        "name": "Soutirage réseau"
+      },
+      "grid_export": {
+        "name": "Injection réseau"
+      },
+      "consumption": {
+        "name": "Consommation totale"
+      },
+      "house_consumption": {
+        "name": "Consommation de la maison"
+      },
+      "direct_consumption": {
+        "name": "Autoconsommation PV directe"
+      },
+      "battery_power": {
+        "name": "Puissance batterie"
+      },
+      "battery_charge": {
+        "name": "Charge batterie"
+      },
+      "battery_discharge": {
+        "name": "Décharge batterie"
+      },
+      "battery_soc": {
+        "name": "Niveau de charge batterie"
+      },
+      "measured_at": {
+        "name": "Dernière mesure"
+      },
+      "live_station_power": {
+        "name": "Borne {station} puissance"
+      },
+      "live_station_solar_power": {
+        "name": "Borne {station} puissance solaire"
+      },
+      "live_meter_power": {
+        "name": "Compteur {meter} puissance"
+      },
+      "pv_forecast_today": {
+        "name": "Prévision PV aujourd'hui"
+      },
+      "pv_forecast_tomorrow": {
+        "name": "Prévision PV demain"
+      },
+      "pv_forecast_day_after_tomorrow": {
+        "name": "Prévision PV après-demain"
+      },
+      "pv_forecast_remaining_today": {
+        "name": "Prévision PV restante aujourd'hui"
+      },
+      "pv_forecast_current_hour": {
+        "name": "Prévision PV heure actuelle"
+      },
+      "price_current": {
+        "name": "Prix de l'électricité"
+      },
+      "price_min_today": {
+        "name": "Prix de l'électricité minimum aujourd'hui"
+      },
+      "price_max_today": {
+        "name": "Prix de l'électricité maximum aujourd'hui"
+      },
+      "installed_pv_capacity": {
+        "name": "Puissance PV installée"
+      },
+      "grid_connection_power": {
+        "name": "Puissance de raccordement"
+      },
+      "fuse_current_rating": {
+        "name": "Calibre du disjoncteur principal"
+      },
+      "feed_in_limit": {
+        "name": "Limite d'injection"
+      },
+      "installation_status": {
+        "name": "État de l'installation",
+        "state": {
+          "ok": "OK",
+          "incomplete": "Incomplète",
+          "error": "Erreur"
+        }
+      },
+      "installation_date": {
+        "name": "Date d'installation"
+      },
+      "consumption_forecast_today": {
+        "name": "Prévision de consommation aujourd'hui (AI360)"
+      },
+      "consumption_forecast_remaining_today": {
+        "name": "Prévision de consommation restante aujourd'hui (AI360)"
+      },
+      "meas_power": {
+        "name": "Puissance"
+      },
+      "meas_phase_power": {
+        "name": "Puissance L{phase}"
+      },
+      "meas_battery_power": {
+        "name": "Puissance batterie"
+      },
+      "meas_soc": {
+        "name": "Niveau de charge"
+      },
+      "meas_pv_string_power": {
+        "name": "Chaîne PV {string} puissance"
+      },
+      "meas_pv_string_voltage": {
+        "name": "Chaîne PV {string} tension"
+      },
+      "meas_output_power": {
+        "name": "Puissance de sortie AC"
+      },
+      "meas_output_phase_power": {
+        "name": "Puissance de sortie AC L{phase}"
+      },
+      "meas_output_phase_voltage": {
+        "name": "Tension AC L{phase}"
+      },
+      "meas_max_power": {
+        "name": "Puissance maximale"
+      },
+      "meas_min_power": {
+        "name": "Puissance minimale"
+      },
+      "meas_active_phases": {
+        "name": "Phases actives"
+      },
+      "meas_grid_power": {
+        "name": "Puissance réseau"
+      },
+      "meas_grid_phase_power": {
+        "name": "Puissance réseau L{phase}"
+      },
+      "meas_additional_meter_power": {
+        "name": "Compteur supplémentaire {meter} puissance"
+      },
+      "meas_measured_at": {
+        "name": "Dernière mesure"
+      },
+      "device_status": {
+        "name": "État",
+        "state": {
+          "ok": "OK",
+          "warning": "Avertissement",
+          "error": "Erreur",
+          "unknown": "Inconnu"
+        }
+      },
+      "device_pairing_state": {
+        "name": "État d'appairage",
+        "state": {
+          "required": "Appairage requis",
+          "not_required": "Non requis",
+          "paired": "Appairé"
+        }
+      },
+      "device_installation_date": {
+        "name": "Date d'installation"
+      },
+      "device_capacity": {
+        "name": "Capacité"
+      },
+      "device_max_charge_power": {
+        "name": "Puissance de charge maximale"
+      },
+      "device_max_discharge_power": {
+        "name": "Puissance de décharge maximale"
+      },
+      "device_grid_charge_mode": {
+        "name": "Mode de charge réseau",
+        "state": {
+          "none": "Désactivé",
+          "price_limit": "Limite de prix",
+          "ai": "IA"
+        }
+      },
+      "device_ac_power": {
+        "name": "Puissance AC nominale"
+      },
+      "device_phases": {
+        "name": "Phases"
+      },
+      "device_charge_mode": {
+        "name": "Mode de charge",
+        "state": {
+          "immediate": "Immédiat",
+          "sunmode": "Mode solaire"
+        }
+      },
+      "device_meter_type": {
+        "name": "Type de compteur",
+        "state": {
+          "grid": "Réseau",
+          "production": "Production",
+          "consumption": "Consommation",
+          "production_and_consumption": "Production et consommation",
+          "farm": "Ferme",
+          "external": "Externe",
+          "consumption_external": "Consommation externe",
+          "production_external": "Production externe",
+          "undefined": "Non défini"
+        }
+      },
+      "emergency_status": {
+        "name": "État de l'alimentation de secours",
+        "state": {
+          "not_possible": "Impossible",
+          "active": "Prêt",
+          "not_active": "Inactif",
+          "not_available": "Non disponible",
+          "island_state": "Fonctionnement en îlot"
+        }
+      },
+      "emergency_reserve": {
+        "name": "Réserve d'alimentation de secours"
+      },
+      "emergency_delay": {
+        "name": "Délai d'alimentation de secours"
+      },
+      "emergency_start_charge_power": {
+        "name": "Puissance de démarrage de charge (secours)"
+      },
+      "emergency_max_charge_power": {
+        "name": "Puissance de charge maximale (secours)"
+      },
+      "emergency_reserved_capacity": {
+        "name": "Capacité de charge (secours)"
+      },
+      "station_charge_mode": {
+        "name": "Mode de charge",
+        "state": {
+          "normal": "Normal",
+          "sunmode": "Mode solaire"
+        }
+      },
+      "station_mode": {
+        "name": "Mode de fonctionnement",
+        "state": {
+          "energy_management_controlled": "Piloté par le gestionnaire d'énergie",
+          "standalone": "Autonome"
+        }
+      },
+      "session_energy": {
+        "name": "Dernière session énergie"
+      },
+      "session_solar_energy": {
+        "name": "Dernière session énergie solaire"
+      },
+      "session_discharged_energy": {
+        "name": "Dernière session énergie déchargée"
+      },
+      "session_cost": {
+        "name": "Dernière session coût"
+      },
+      "session_status": {
+        "name": "Dernière session état",
+        "state": {
+          "active": "Active",
+          "completed": "Terminée",
+          "invalid": "Invalide",
+          "pending": "En attente",
+          "reservation": "Réservation"
+        }
+      },
+      "session_start": {
+        "name": "Dernière session début"
+      },
+      "session_end": {
+        "name": "Dernière session fin"
+      },
+      "ocpp_authentication": {
+        "name": "Authentification OCPP",
+        "state": {
+          "no_authentication": "Aucune",
+          "basic": "Identifiant/mot de passe",
+          "certificate": "Certificat"
+        }
+      },
+      "connector_charging_state": {
+        "name": "Connecteur {connector} état de charge",
+        "state": {
+          "charging": "En charge",
+          "ev_connected": "Véhicule connecté",
+          "suspended_ev": "Suspendu par le véhicule",
+          "suspended_evse": "Suspendu par la borne",
+          "idle": "Inactif"
+        }
+      },
+      "connector_status": {
+        "name": "Connecteur {connector} état",
+        "state": {
+          "available": "Disponible",
+          "occupied": "Occupé",
+          "reserved": "Réservé",
+          "unavailable": "Indisponible",
+          "faulted": "Défaut"
+        }
+      },
+      "energy_pv_production_today": {
+        "name": "Production PV aujourd'hui"
+      },
+      "energy_pv_production_month": {
+        "name": "Production PV ce mois"
+      },
+      "energy_pv_production_year": {
+        "name": "Production PV cette année"
+      },
+      "energy_pv_production_total": {
+        "name": "Production PV total"
+      },
+      "energy_production_today": {
+        "name": "Production totale aujourd'hui"
+      },
+      "energy_production_month": {
+        "name": "Production totale ce mois"
+      },
+      "energy_production_year": {
+        "name": "Production totale cette année"
+      },
+      "energy_production_total": {
+        "name": "Production totale total"
+      },
+      "energy_external_production_today": {
+        "name": "Production externe aujourd'hui"
+      },
+      "energy_external_production_month": {
+        "name": "Production externe ce mois"
+      },
+      "energy_external_production_year": {
+        "name": "Production externe cette année"
+      },
+      "energy_external_production_total": {
+        "name": "Production externe total"
+      },
+      "energy_consumption_today": {
+        "name": "Consommation aujourd'hui"
+      },
+      "energy_consumption_month": {
+        "name": "Consommation ce mois"
+      },
+      "energy_consumption_year": {
+        "name": "Consommation cette année"
+      },
+      "energy_consumption_total": {
+        "name": "Consommation total"
+      },
+      "energy_direct_consumption_today": {
+        "name": "Autoconsommation directe aujourd'hui"
+      },
+      "energy_direct_consumption_month": {
+        "name": "Autoconsommation directe ce mois"
+      },
+      "energy_direct_consumption_year": {
+        "name": "Autoconsommation directe cette année"
+      },
+      "energy_direct_consumption_total": {
+        "name": "Autoconsommation directe total"
+      },
+      "energy_grid_consumption_today": {
+        "name": "Soutirage réseau aujourd'hui"
+      },
+      "energy_grid_consumption_month": {
+        "name": "Soutirage réseau ce mois"
+      },
+      "energy_grid_consumption_year": {
+        "name": "Soutirage réseau cette année"
+      },
+      "energy_grid_consumption_total": {
+        "name": "Soutirage réseau total"
+      },
+      "energy_grid_feed_in_today": {
+        "name": "Injection réseau aujourd'hui"
+      },
+      "energy_grid_feed_in_month": {
+        "name": "Injection réseau ce mois"
+      },
+      "energy_grid_feed_in_year": {
+        "name": "Injection réseau cette année"
+      },
+      "energy_grid_feed_in_total": {
+        "name": "Injection réseau total"
+      },
+      "energy_battery_charge_today": {
+        "name": "Charge batterie aujourd'hui"
+      },
+      "energy_battery_charge_month": {
+        "name": "Charge batterie ce mois"
+      },
+      "energy_battery_charge_year": {
+        "name": "Charge batterie cette année"
+      },
+      "energy_battery_charge_total": {
+        "name": "Charge batterie total"
+      },
+      "energy_battery_discharge_today": {
+        "name": "Décharge batterie aujourd'hui"
+      },
+      "energy_battery_discharge_month": {
+        "name": "Décharge batterie ce mois"
+      },
+      "energy_battery_discharge_year": {
+        "name": "Décharge batterie cette année"
+      },
+      "energy_battery_discharge_total": {
+        "name": "Décharge batterie total"
+      }
+    },
+    "binary_sensor": {
+      "emergency_island": {
+        "name": "Fonctionnement de secours"
+      },
+      "emergency_one_phase_start": {
+        "name": "Secours en cas de panne d'une phase"
+      },
+      "emergency_charging_allowed": {
+        "name": "Charge autorisée en secours"
+      },
+      "ocpp_secure_profile": {
+        "name": "Profil de sécurité OCPP"
+      },
+      "ocpp_allow_local_charge": {
+        "name": "OCPP charge locale autorisée"
+      }
+    },
+    "number": {
+      "feed_in_limit_set": {
+        "name": "Définir la limite d'injection"
+      }
+    },
+    "button": {
+      "start_charging": {
+        "name": "Connecteur {connector} démarrer la charge"
+      },
+      "stop_charging": {
+        "name": "Connecteur {connector} arrêter la charge"
+      }
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "L'écriture via l'API Hager Energy a échoué : {error}"
+    },
+    "read_failed": {
+      "message": "La lecture via l'API Hager Energy a échoué : {error}"
+    },
+    "entry_not_loaded": {
+      "message": "L'entrée Hager Energy API sélectionnée n'est pas chargée."
+    },
+    "confirm_required": {
+      "message": "Cette action modifie votre installation. Définissez « confirm » sur true pour l'exécuter."
+    },
+    "feed_in_incomplete": {
+      "message": "Pour une limite en pourcentage, « percentage » et « based_on » sont requis."
+    },
+    "ocpp_credentials_missing": {
+      "message": "L'authentification « basic » nécessite un identifiant et un mot de passe."
+    }
+  },
+  "services": {
+    "set_feed_in_limit": {
+      "name": "Définir la limite d'injection",
+      "description": "Définit ou supprime la limite d'injection. Elle peut être imposée par votre gestionnaire de réseau.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Entrée Hager Energy API (installation)."
+        },
+        "limit_type": {
+          "name": "Type de limite",
+          "description": "Limite en pourcentage ou aucune limite."
+        },
+        "percentage": {
+          "name": "Pourcentage",
+          "description": "Limite en pourcentage (0–100)."
+        },
+        "based_on": {
+          "name": "Référence",
+          "description": "Valeur de référence du pourcentage."
+        },
+        "confirm": {
+          "name": "Confirmer",
+          "description": "Doit être true – cette action modifie votre installation."
+        }
+      }
+    },
+    "start_charging": {
+      "name": "Démarrer la charge",
+      "description": "Démarre une session de charge (point de terminaison « coming soon » chez Hager).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Entrée Hager Energy API (installation)."
+        },
+        "charging_station_id": {
+          "name": "ID de la borne",
+          "description": "ID de la borne (voir l'attribut station_id)."
+        },
+        "connector_id": {
+          "name": "ID du connecteur",
+          "description": "ID du connecteur."
+        },
+        "confirm": {
+          "name": "Confirmer",
+          "description": "Doit être true – cette action modifie votre installation."
+        }
+      }
+    },
+    "stop_charging": {
+      "name": "Arrêter la charge",
+      "description": "Arrête la session de charge active (point de terminaison « coming soon » chez Hager).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Entrée Hager Energy API (installation)."
+        },
+        "charging_station_id": {
+          "name": "ID de la borne",
+          "description": "ID de la borne (voir l'attribut station_id)."
+        },
+        "connector_id": {
+          "name": "ID du connecteur",
+          "description": "ID du connecteur."
+        },
+        "confirm": {
+          "name": "Confirmer",
+          "description": "Doit être true – cette action modifie votre installation."
+        }
+      }
+    },
+    "set_ocpp_connection": {
+      "name": "Définir la connexion OCPP",
+      "description": "Définit le backend OCPP d'une wallbox autonome (non reliée à un gestionnaire d'énergie).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Entrée Hager Energy API (installation)."
+        },
+        "charging_station_id": {
+          "name": "ID de la borne",
+          "description": "ID de la borne (voir l'attribut station_id)."
+        },
+        "uri": {
+          "name": "URI du serveur",
+          "description": "Adresse ws:// ou wss:// du système central OCPP."
+        },
+        "authentication_type": {
+          "name": "Authentification",
+          "description": "Mode d'authentification de la wallbox."
+        },
+        "secure_profile": {
+          "name": "Profil de sécurité",
+          "description": "Valider le certificat du serveur."
+        },
+        "allow_local_charge": {
+          "name": "Autoriser la charge locale",
+          "description": "Accepter les autorisations RFID locales."
+        },
+        "username": {
+          "name": "Identifiant",
+          "description": "Uniquement pour l'authentification « basic »."
+        },
+        "password": {
+          "name": "Mot de passe",
+          "description": "Uniquement pour « basic ». Non journalisé."
+        },
+        "confirm": {
+          "name": "Confirmer",
+          "description": "Doit être true – cette action modifie votre installation."
+        }
+      }
+    },
+    "delete_ocpp_connection": {
+      "name": "Supprimer la connexion OCPP",
+      "description": "Supprime les paramètres de connexion OCPP d'une wallbox autonome. Irréversible.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Entrée Hager Energy API (installation)."
+        },
+        "charging_station_id": {
+          "name": "ID de la borne",
+          "description": "ID de la borne (voir l'attribut station_id)."
+        },
+        "confirm": {
+          "name": "Confirmer",
+          "description": "Doit être true – cette action modifie votre installation."
+        }
+      }
+    },
+    "get_energy_history": {
+      "name": "Récupérer l'historique d'énergie",
+      "description": "Renvoie les valeurs d'énergie d'une période.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Entrée Hager Energy API (installation)."
+        },
+        "period": {
+          "name": "Période",
+          "description": "daily, weekly, monthly, yearly ou total."
+        },
+        "value": {
+          "name": "Valeur",
+          "description": "AAAA-MM-JJ, AAAA-Wss, AAAA-MM ou AAAA (pas pour total)."
+        },
+        "resolution": {
+          "name": "Résolution",
+          "description": "Uniquement pour daily et monthly."
+        }
+      }
+    },
+    "get_device_measurement_history": {
+      "name": "Récupérer l'historique des mesures",
+      "description": "Renvoie les mesures historiques d'un appareil (par défaut : 24 dernières heures).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Entrée Hager Energy API (installation)."
+        },
+        "device_type": {
+          "name": "Type d'appareil",
+          "description": "Type selon la liste des appareils de l'API."
+        },
+        "device_id": {
+          "name": "ID de l'appareil",
+          "description": "ID selon la liste (attribut device_id)."
+        },
+        "start": {
+          "name": "De",
+          "description": "Début de la période."
+        },
+        "end": {
+          "name": "À",
+          "description": "Fin de la période."
+        }
+      }
+    },
+    "get_charging_sessions": {
+      "name": "Récupérer les sessions de charge",
+      "description": "Renvoie les sessions de charge.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Entrée Hager Energy API (installation)."
+        },
+        "charging_station_id": {
+          "name": "ID de la borne",
+          "description": "ID de la borne (voir l'attribut station_id)."
+        },
+        "status": {
+          "name": "État",
+          "description": "Uniquement les sessions avec cet état."
+        },
+        "start": {
+          "name": "De",
+          "description": "Début de la période."
+        },
+        "end": {
+          "name": "À",
+          "description": "Fin de la période."
+        },
+        "max_items": {
+          "name": "Nombre maximal",
+          "description": "Nombre maximal de sessions renvoyées."
+        }
+      }
+    }
+  },
+  "selector": {
+    "limit_type": {
+      "options": {
+        "limited_percentage": "Limite en pourcentage",
+        "no_limit": "Aucune limite"
+      }
+    },
+    "based_on": {
+      "options": {
+        "pv_capacity": "Puissance PV installée",
+        "grid_connection_power": "Puissance de raccordement"
+      }
+    },
+    "authentication_type": {
+      "options": {
+        "no_authentication": "Aucune",
+        "basic": "Identifiant/mot de passe",
+        "certificate": "Certificat"
+      }
+    },
+    "period": {
+      "options": {
+        "daily": "Jour",
+        "weekly": "Semaine",
+        "monthly": "Mois",
+        "yearly": "Année",
+        "total": "Total"
+      }
+    },
+    "resolution": {
+      "options": {
+        "quarterHourly": "15 minutes",
+        "hourly": "Horaire",
+        "daily": "Quotidien"
+      }
+    },
+    "device_type": {
+      "options": {
+        "home_power_station": "Centrale domestique",
+        "inverter": "Onduleur",
+        "meter": "Compteur",
+        "battery": "Batterie",
+        "charging_station": "Borne de recharge"
+      }
+    },
+    "session_status": {
+      "options": {
+        "active": "Active",
+        "completed": "Terminée",
+        "invalid": "Invalide",
+        "pending": "En attente",
+        "reservation": "Réservation"
+      }
+    }
+  }
+}
