@@ -54,6 +54,10 @@ Im Hager-flow-Portal ([flow.hager.com](https://flow.hager.com)) unter **Rechteve
 ### 2. API-Client mit Secret anlegen
 Im **Benutzerprofil** ([flow.hager.com/user](https://flow.hager.com/user), bei E3/DC [my.e3dc.com/user](https://my.e3dc.com/user)) nach unten scrollen und einen **API-Zugang** erstellen. Angezeigt werden **Client-ID** und **Client-Secret**.
 
+Im Abschnitt **API Zugang** auf **+ Erstellen** klicken. Der Zugriff auf eine Anlage muss vom Eigentümer der Anlage freigegeben sein (Schritt 1).
+
+![Nutzerprofil in Hager flow: Abschnitt API Zugang mit „+ Erstellen“](docs/images/nutzerprofil-api-zugang.png)
+
 > [!IMPORTANT]
 > Das **Client-Secret wird nur ein einziges Mal** beim Erstellen angezeigt – sofort sicher ablegen, z. B. im Passwortmanager. Ist es verloren gegangen, den API-Zugang im Profil löschen und einen neuen anlegen; mit der neuen Client-ID und dem neuen Secret meldest du dich dann in Home Assistant an.
 
