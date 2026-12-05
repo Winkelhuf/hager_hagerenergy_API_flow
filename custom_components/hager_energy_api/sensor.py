@@ -33,6 +33,9 @@ from .entity import (
 )
 from .parse import (
     ENERGY_METRICS,
+    METERS_KEY,
+    meter_group,
+    meter_label,
     LiveFlows,
     current_slot,
     price_at,
@@ -135,6 +138,13 @@ _ENERGY_DEFAULT = {"pvProduction", "consumption", "gridConsumption", "gridFeedIn
 
 def energy_key(metric: str, period: str) -> str:
     return f"energy_{_snake(metric)}_{period}"
+
+
+METER_GROUPS = ("consumption", "production", "grid", "other")
+
+
+def meter_energy_key(group: str, period: str) -> str:
+    return f"meter_{group}_energy_{period}"
 
 
 # ============================================================ Gerätemesswerte
@@ -242,6 +252,7 @@ SENSOR_TRANSLATION_KEYS: frozenset[str] = frozenset(
     | set(CONNECTOR_KEYS)
     | set(LIVE_DYNAMIC_KEYS)
     | set(DEVICE_STATIC_KEYS)
+    | {meter_energy_key(g, p) for g in METER_GROUPS for p in ENERGY_PERIODS}
 )
 
 
@@ -307,6 +318,22 @@ async def async_setup_entry(hass: HomeAssistant, entry: Any, async_add_entities:
         add(new)
 
     @callback
+    def _meters_dynamic() -> None:
+        """Zähler aus der Energiehistorie (z. B. Verbrauchszähler am Energiemanager)."""
+        found: dict[str, str | None] = {}
+        for coord, attrs in ((rt.energy, ("today", "total")), (rt.hourly, ("energy_month", "energy_year"))):
+            for attr in attrs:
+                values = getattr(coord.data, attr, None) if coord.data else None
+                for mid, info in ((values or {}).get(METERS_KEY) or {}).items():
+                    found.setdefault(mid, info.get("meter_type"))
+        new: list[SensorEntity] = []
+        for mid, mtype in found.items():
+            for period in ENERGY_PERIODS:
+                coord = rt.energy if period in ("today", "total") else rt.hourly
+                new.append(MeterEnergySensor(coord, inst, inst_dev, mid, mtype, period))
+        add(new)
+
+    @callback
     def _devices_dynamic() -> None:
         new: list[SensorEntity] = []
         for dev in rt.devices.devices:
@@ -349,6 +376,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: Any, async_add_entities:
 
     for coordinator, handler in (
         (rt.live, _live_dynamic),
+        (rt.energy, _meters_dynamic),
+        (rt.hourly, _meters_dynamic),
         (rt.devices, _devices_dynamic),
         (rt.emergency, _emergency_dynamic),
         (rt.emobility, _stations_dynamic),
@@ -439,6 +468,44 @@ class EnergySensor(_Sensor):
     def extra_state_attributes(self) -> dict[str, Any] | None:
         part = {"today": "energy_today", "total": "energy_total", "month": "energy_month", "year": "energy_year"}
         return self._api_error(part[self._period]) or None
+
+
+class MeterEnergySensor(_Sensor):
+    """Energie eines Zählers je Zeitraum aus der Energiehistorie der API.
+
+    Netzzähler liefern einen Saldo (negativ = Bezug) und sind daher state_class TOTAL;
+    alle anderen zählen nur aufwärts (TOTAL_INCREASING, Tageswert setzt um Mitternacht zurück).
+    """
+
+    _attr_device_class = SensorDeviceClass.ENERGY
+    _attr_native_unit_of_measurement = UnitOfEnergy.KILO_WATT_HOUR
+    _attr_suggested_display_precision = 2
+    _ATTR = {"today": "today", "total": "total", "month": "energy_month", "year": "energy_year"}
+
+    def __init__(
+        self, coordinator: Any, inst: int, dinfo: Any, meter_id: str, meter_type: str | None, period: str
+    ) -> None:
+        group = meter_group(meter_type)
+        key = meter_energy_key(group, period)
+        super().__init__(coordinator, inst, key, f"meter_{meter_id}_energy_{period}", dinfo, {"meter": meter_label(meter_id)})
+        self._mid, self._period = meter_id, period
+        self._attr_state_class = SensorStateClass.TOTAL if group == "grid" else SensorStateClass.TOTAL_INCREASING
+        self._attr_entity_registry_enabled_default = period in ("today", "total")
+
+    def _info(self) -> dict[str, Any] | None:
+        data = self.coordinator.data
+        values = getattr(data, self._ATTR[self._period], None) if data else None
+        return ((values or {}).get(METERS_KEY) or {}).get(self._mid)
+
+    @property
+    def native_value(self) -> float | None:
+        info = self._info()
+        return None if info is None else _kwh(info.get("energy"))
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        info = self._info() or {}
+        return {"meter_id": self._mid, "meter_type": info.get("meter_type")}
 
 
 class HourlySensor(_Sensor):

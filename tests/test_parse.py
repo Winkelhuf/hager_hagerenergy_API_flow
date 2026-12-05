@@ -142,3 +142,29 @@ def test_real_api_field_names() -> None:
     assert cfg.fuse_current_rating == 40 and cfg.limit_percentage == 82
     devs = parse_devices([{"id": "201709", "type": "home_power_station", "productName": "XCM", "paringState": "paired"}])
     assert devs[0].pairing_state == "paired"
+
+
+def test_meter_energy_from_history() -> None:
+    """Zähler in der Energiehistorie (Feld "meter"), Netzzähler als Saldo."""
+    from custom_components.hager_energy_api.parse import METERS_KEY, meter_group, meter_label
+
+    data = {
+        "totals": {
+            "pvProduction": 1202,
+            "meter": [
+                {"id": "322337012186-0", "energy": -15384, "meterType": "grid"},
+                {"id": "322337012186-1", "energy": 4398, "meterType": "consumption"},
+            ],
+        }
+    }
+    meters = parse_energy_totals(data)[METERS_KEY]
+    assert meters["322337012186-1"] == {"energy": 4398, "meter_type": "consumption"}
+    assert meters["322337012186-0"]["energy"] == -15384
+    # ohne totals: Summe über die Einzelwerte
+    summed = parse_energy_totals({"values": [
+        {"pvProduction": 1, "meter": [{"id": "x-1", "energy": 10, "meterType": "consumption"}]},
+        {"pvProduction": 2, "meter": [{"id": "x-1", "energy": 5, "meterType": "consumption"}]},
+    ]})
+    assert summed[METERS_KEY]["x-1"]["energy"] == 15
+    assert meter_group("consumption_external") == "consumption" and meter_group("grid") == "grid"
+    assert meter_label("322337012186-1") == "1" and meter_label("abc") == "abc"

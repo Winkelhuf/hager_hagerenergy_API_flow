@@ -453,6 +453,54 @@
       },
       "energy_battery_discharge_total": {
         "name": "Batterieentladung gesamt"
+      },
+      "meter_consumption_energy_today": {
+        "name": "Verbrauchszähler {meter} Energie heute"
+      },
+      "meter_consumption_energy_month": {
+        "name": "Verbrauchszähler {meter} Energie Monat"
+      },
+      "meter_consumption_energy_year": {
+        "name": "Verbrauchszähler {meter} Energie Jahr"
+      },
+      "meter_consumption_energy_total": {
+        "name": "Verbrauchszähler {meter} Energie gesamt"
+      },
+      "meter_production_energy_today": {
+        "name": "Erzeugungszähler {meter} Energie heute"
+      },
+      "meter_production_energy_month": {
+        "name": "Erzeugungszähler {meter} Energie Monat"
+      },
+      "meter_production_energy_year": {
+        "name": "Erzeugungszähler {meter} Energie Jahr"
+      },
+      "meter_production_energy_total": {
+        "name": "Erzeugungszähler {meter} Energie gesamt"
+      },
+      "meter_grid_energy_today": {
+        "name": "Netzzähler {meter} Saldo heute"
+      },
+      "meter_grid_energy_month": {
+        "name": "Netzzähler {meter} Saldo Monat"
+      },
+      "meter_grid_energy_year": {
+        "name": "Netzzähler {meter} Saldo Jahr"
+      },
+      "meter_grid_energy_total": {
+        "name": "Netzzähler {meter} Saldo gesamt"
+      },
+      "meter_other_energy_today": {
+        "name": "Zähler {meter} Energie heute"
+      },
+      "meter_other_energy_month": {
+        "name": "Zähler {meter} Energie Monat"
+      },
+      "meter_other_energy_year": {
+        "name": "Zähler {meter} Energie Jahr"
+      },
+      "meter_other_energy_total": {
+        "name": "Zähler {meter} Energie gesamt"
       }
     },
     "binary_sensor": {

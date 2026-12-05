@@ -101,6 +101,8 @@ Each sub-request is isolated: if one fails, the others keep their values. During
 | Charge point *‹no›* power/solar power, Meter *‹id›* power | W | from the live energy flows; a wallbox with two charge points (e.g. Witty duo) shows two |
 | *‹value›* today / total (PV production, consumption, grid import, grid feed-in, battery charge/discharge) | kWh | for the energy dashboard |
 | *‹value›* this month / this year, total production, external production, direct PV consumption | kWh | ¹ |
+| Consumption meter / Production meter *‹no›* energy today / this month¹ / this year¹ / total | kWh | meters at the energy manager from the API's energy history (every 15 min or hourly) |
+| Grid meter *‹no›* balance today / this month¹ / this year¹ / total | kWh | balance, negative = import |
 | PV forecast today/tomorrow, remaining today, current hour | kWh / Wh | attribute `forecast` |
 | Consumption forecast today / remaining today (AI360) | kWh | AI360 only |
 | Electricity price, minimum/maximum today | ct/kWh | attributes `today`, `tomorrow`, `tariff`, `taxes`, `grid_fees` |
@@ -196,7 +198,7 @@ The lists `today`, `tomorrow` and `forecast` are **not written to the recorder**
 ## ⚠️ Known limitations
 
 - Only the **production system** (`api.hagerenergy.com`) is supported.
-- **Hager flow additional meters** (Modbus RTU at the energy manager) are currently not provided by the API – its data model only knows meters at the inverter (CAN bus). For those meters use [ha-hager-flow](https://github.com/Winkelhuf/ha-hager-flow) via Modbus.
+- **Additional meters at the energy manager** (Modbus RTU) are only provided in the API's **energy history** (energy per period), not as live power. For live values of these meters use [Hager flow Modbus + Cloud](https://github.com/Winkelhuf/ha-hager-flow).
 - The API delivers the **electricity price in ct/kWh** (net; taxes and grid fees as attributes when provided). Tomorrow's prices only after the day-ahead auction (around 13:00) – before that the API answers with an error, which the integration ignores.
 - After **setting the feed-in limit** the API only accepts the command (HTTP 202); the integration reads the PV configuration again after 15 s, 1 min and 3 min and logs a warning if the value has not arrived.
 - **Rate limits** are not documented; the intervals are deliberately moderate.

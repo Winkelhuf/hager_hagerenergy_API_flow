@@ -335,22 +335,73 @@ ENERGY_METRICS: tuple[str, ...] = (
 )
 
 
-def parse_energy_totals(data: Any) -> dict[str, int | None]:
-    """Summen eines Zeitraums (InstallationEnergyHistory.totals) in Wh.
-    Fehlt ``totals``, werden die Einzelwerte aufsummiert."""
+METERS_KEY = "_meters"  # in den Energiesummen: Zähler-ID -> {"energy": Wh, "meter_type": …}
+
+
+def _meter_list(obj: dict[str, Any]) -> list[dict[str, Any]]:
+    # Die API nennt die Liste in der Historie "meter", in den Live-Daten "meters"
+    items = obj.get("meter") if obj.get("meter") is not None else obj.get("meters")
+    return [m for m in (items or []) if isinstance(m, dict) and m.get("id") is not None]
+
+
+def parse_meter_energy(data: Any) -> dict[str, dict[str, Any]]:
+    """Energie je Zähler eines Zeitraums (Wh). Netzzähler: Saldo, negativ = Bezug."""
     data = as_object(data)
     totals = data.get("totals")
-    if isinstance(totals, dict):
-        return {m: _int(totals.get(m)) for m in ENERGY_METRICS}
-    values = [v for v in (data.get("values") or []) if isinstance(v, dict)]
-    if not values:
-        return {}
-    result: dict[str, int | None] = {}
-    for metric in ENERGY_METRICS:
-        nums = [_int(v.get(metric)) for v in values]
-        nums = [n for n in nums if n is not None]
-        result[metric] = sum(nums) if nums else None
+    result: dict[str, dict[str, Any]] = {}
+    if isinstance(totals, dict) and _meter_list(totals):
+        for m in _meter_list(totals):
+            result[str(m["id"])] = {"energy": _int(m.get("energy")), "meter_type": m.get("meterType")}
+        return result
+    for value in data.get("values") or []:
+        if not isinstance(value, dict):
+            continue
+        for m in _meter_list(value):
+            entry = result.setdefault(str(m["id"]), {"energy": None, "meter_type": m.get("meterType")})
+            energy = _int(m.get("energy"))
+            if energy is not None:
+                entry["energy"] = (entry["energy"] or 0) + energy
     return result
+
+
+def parse_energy_totals(data: Any) -> dict[str, Any]:
+    """Summen eines Zeitraums (InstallationEnergyHistory.totals) in Wh.
+    Fehlt ``totals``, werden die Einzelwerte aufsummiert. Unter METERS_KEY stehen
+    die Werte je Zähler (parse_meter_energy)."""
+    data = as_object(data)
+    totals = data.get("totals")
+    result: dict[str, Any] = {}
+    if isinstance(totals, dict):
+        result = {m: _int(totals.get(m)) for m in ENERGY_METRICS}
+    else:
+        values = [v for v in (data.get("values") or []) if isinstance(v, dict)]
+        if not values:
+            return {}
+        for metric in ENERGY_METRICS:
+            nums = [_int(v.get(metric)) for v in values]
+            nums = [n for n in nums if n is not None]
+            result[metric] = sum(nums) if nums else None
+    meters = parse_meter_energy(data)
+    if meters:
+        result[METERS_KEY] = meters
+    return result
+
+
+def meter_group(meter_type: str | None) -> str:
+    """Zählerart für Namen und Statistik: consumption, production, grid oder other."""
+    if meter_type in ("consumption", "consumption_external"):
+        return "consumption"
+    if meter_type in ("production", "production_external", "external"):
+        return "production"
+    if meter_type == "grid":
+        return "grid"
+    return "other"
+
+
+def meter_label(meter_id: str) -> str:
+    """Kurzname eines Zählers: der Index hinter dem Bindestrich (z. B. „…-1“ -> „1“)."""
+    tail = meter_id.rsplit("-", 1)[-1]
+    return tail if tail.isdigit() and "-" in meter_id else meter_id
 
 
 # ------------------------------------------------------------------------ Notstrom

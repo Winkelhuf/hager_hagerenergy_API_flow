@@ -5,7 +5,7 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "hager_energy_api"
-VERSION: Final = "0.1.1"
+VERSION: Final = "0.1.2"
 
 CONF_CLIENT_ID: Final = "client_id"
 CONF_CLIENT_SECRET: Final = "client_secret"

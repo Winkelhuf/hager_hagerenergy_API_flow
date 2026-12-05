@@ -453,6 +453,54 @@
       },
       "energy_battery_discharge_total": {
         "name": "Batterijontlading totaal"
+      },
+      "meter_consumption_energy_today": {
+        "name": "Verbruiksmeter {meter} energie vandaag"
+      },
+      "meter_consumption_energy_month": {
+        "name": "Verbruiksmeter {meter} energie deze maand"
+      },
+      "meter_consumption_energy_year": {
+        "name": "Verbruiksmeter {meter} energie dit jaar"
+      },
+      "meter_consumption_energy_total": {
+        "name": "Verbruiksmeter {meter} energie totaal"
+      },
+      "meter_production_energy_today": {
+        "name": "Opwekmeter {meter} energie vandaag"
+      },
+      "meter_production_energy_month": {
+        "name": "Opwekmeter {meter} energie deze maand"
+      },
+      "meter_production_energy_year": {
+        "name": "Opwekmeter {meter} energie dit jaar"
+      },
+      "meter_production_energy_total": {
+        "name": "Opwekmeter {meter} energie totaal"
+      },
+      "meter_grid_energy_today": {
+        "name": "Netmeter {meter} saldo vandaag"
+      },
+      "meter_grid_energy_month": {
+        "name": "Netmeter {meter} saldo deze maand"
+      },
+      "meter_grid_energy_year": {
+        "name": "Netmeter {meter} saldo dit jaar"
+      },
+      "meter_grid_energy_total": {
+        "name": "Netmeter {meter} saldo totaal"
+      },
+      "meter_other_energy_today": {
+        "name": "Meter {meter} energie vandaag"
+      },
+      "meter_other_energy_month": {
+        "name": "Meter {meter} energie deze maand"
+      },
+      "meter_other_energy_year": {
+        "name": "Meter {meter} energie dit jaar"
+      },
+      "meter_other_energy_total": {
+        "name": "Meter {meter} energie totaal"
       }
     },
     "binary_sensor": {

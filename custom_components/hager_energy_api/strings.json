@@ -453,6 +453,54 @@
       },
       "energy_battery_discharge_total": {
         "name": "Battery discharge total"
+      },
+      "meter_consumption_energy_today": {
+        "name": "Consumption meter {meter} energy today"
+      },
+      "meter_consumption_energy_month": {
+        "name": "Consumption meter {meter} energy this month"
+      },
+      "meter_consumption_energy_year": {
+        "name": "Consumption meter {meter} energy this year"
+      },
+      "meter_consumption_energy_total": {
+        "name": "Consumption meter {meter} energy total"
+      },
+      "meter_production_energy_today": {
+        "name": "Production meter {meter} energy today"
+      },
+      "meter_production_energy_month": {
+        "name": "Production meter {meter} energy this month"
+      },
+      "meter_production_energy_year": {
+        "name": "Production meter {meter} energy this year"
+      },
+      "meter_production_energy_total": {
+        "name": "Production meter {meter} energy total"
+      },
+      "meter_grid_energy_today": {
+        "name": "Grid meter {meter} balance today"
+      },
+      "meter_grid_energy_month": {
+        "name": "Grid meter {meter} balance this month"
+      },
+      "meter_grid_energy_year": {
+        "name": "Grid meter {meter} balance this year"
+      },
+      "meter_grid_energy_total": {
+        "name": "Grid meter {meter} balance total"
+      },
+      "meter_other_energy_today": {
+        "name": "Meter {meter} energy today"
+      },
+      "meter_other_energy_month": {
+        "name": "Meter {meter} energy this month"
+      },
+      "meter_other_energy_year": {
+        "name": "Meter {meter} energy this year"
+      },
+      "meter_other_energy_total": {
+        "name": "Meter {meter} energy total"
       }
     },
     "binary_sensor": {

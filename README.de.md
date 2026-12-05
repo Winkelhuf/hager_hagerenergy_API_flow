@@ -101,6 +101,8 @@ Jede Teilabfrage ist einzeln abgesichert: Scheitert eine, behalten die anderen i
 | Ladepunkt *‹Nr›* Leistung/Solarleistung, Zähler *‹ID›* Leistung | W | aus den Live-Energieflüssen; eine Wallbox mit zwei Ladepunkten (z. B. Witty duo) erscheint doppelt |
 | *‹Wert›* heute / gesamt (PV-Erzeugung, Verbrauch, Netzbezug, Netzeinspeisung, Batterieladung/-entladung) | kWh | fürs Energie-Dashboard |
 | *‹Wert›* Monat / Jahr, Erzeugung gesamt, Externe Erzeugung, PV-Direktverbrauch | kWh | ¹ |
+| Verbrauchszähler / Erzeugungszähler *‹Nr›* Energie heute / Monat¹ / Jahr¹ / gesamt | kWh | Zähler am Energiemanager aus der Energiehistorie der API (alle 15 min bzw. stündlich) |
+| Netzzähler *‹Nr›* Saldo heute / Monat¹ / Jahr¹ / gesamt | kWh | Saldo, negativ = Bezug |
 | PV-Prognose heute/morgen, Rest heute, aktuelle Stunde | kWh / Wh | Attribut `forecast` |
 | Verbrauchsprognose heute / Rest heute (AI360) | kWh | nur mit AI360 |
 | Strompreis, Minimum/Maximum heute | ct/kWh | Attribute `today`, `tomorrow`, `tariff`, `taxes`, `grid_fees` |
@@ -198,7 +200,7 @@ Die Listen `today`, `tomorrow` und `forecast` werden **nicht im Recorder** gespe
 ## ⚠️ Bekannte Einschränkungen
 
 - Nur das **Produktivsystem** (`api.hagerenergy.com`) wird unterstützt.
-- **Hager-flow-Zusatzzähler** (Modbus RTU am Energiemanager) liefert die API derzeit nicht – das Datenmodell der API kennt nur Zähler am Wechselrichter (CAN-Bus). Für diese Zähler: [ha-hager-flow](https://github.com/Winkelhuf/ha-hager-flow) per Modbus.
+- **Zusatzzähler am Energiemanager** (Modbus RTU) liefert die API nur in der **Energiehistorie** (Energie je Zeitraum), nicht als Live-Leistung. Für Live-Werte dieser Zähler: [Hager flow Modbus + Cloud](https://github.com/Winkelhuf/ha-hager-flow).
 - Die API liefert den **Strompreis in ct/kWh** (netto; Steuern und Netzentgelte als Attribute, sofern geliefert). Preise für morgen gibt es erst nach der Day-Ahead-Auktion (gegen 13 Uhr) – vorher antwortet die API mit einem Fehler, den die Integration ignoriert.
 - Nach dem **Setzen des Einspeiselimits** nimmt die API den Befehl nur an (HTTP 202); die Integration liest die PV-Konfiguration nach 15 s, 1 min und 3 min erneut und schreibt eine Warnung ins Protokoll, wenn der Wert nicht angekommen ist.
 - **Abfragelimits** sind nicht dokumentiert; die Intervalle sind bewusst moderat.

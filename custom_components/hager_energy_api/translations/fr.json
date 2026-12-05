@@ -453,6 +453,54 @@
       },
       "energy_battery_discharge_total": {
         "name": "Décharge batterie total"
+      },
+      "meter_consumption_energy_today": {
+        "name": "Compteur de consommation {meter} énergie aujourd'hui"
+      },
+      "meter_consumption_energy_month": {
+        "name": "Compteur de consommation {meter} énergie ce mois"
+      },
+      "meter_consumption_energy_year": {
+        "name": "Compteur de consommation {meter} énergie cette année"
+      },
+      "meter_consumption_energy_total": {
+        "name": "Compteur de consommation {meter} énergie totale"
+      },
+      "meter_production_energy_today": {
+        "name": "Compteur de production {meter} énergie aujourd'hui"
+      },
+      "meter_production_energy_month": {
+        "name": "Compteur de production {meter} énergie ce mois"
+      },
+      "meter_production_energy_year": {
+        "name": "Compteur de production {meter} énergie cette année"
+      },
+      "meter_production_energy_total": {
+        "name": "Compteur de production {meter} énergie totale"
+      },
+      "meter_grid_energy_today": {
+        "name": "Compteur réseau {meter} solde aujourd'hui"
+      },
+      "meter_grid_energy_month": {
+        "name": "Compteur réseau {meter} solde ce mois"
+      },
+      "meter_grid_energy_year": {
+        "name": "Compteur réseau {meter} solde cette année"
+      },
+      "meter_grid_energy_total": {
+        "name": "Compteur réseau {meter} solde total"
+      },
+      "meter_other_energy_today": {
+        "name": "Compteur {meter} énergie aujourd'hui"
+      },
+      "meter_other_energy_month": {
+        "name": "Compteur {meter} énergie ce mois"
+      },
+      "meter_other_energy_year": {
+        "name": "Compteur {meter} énergie cette année"
+      },
+      "meter_other_energy_total": {
+        "name": "Compteur {meter} énergie totale"
       }
     },
     "binary_sensor": {
