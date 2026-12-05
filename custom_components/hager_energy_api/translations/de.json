@@ -750,7 +750,7 @@
     },
     "resolution": {
       "options": {
-        "quarterHourly": "15 Minuten",
+        "quarter_hourly": "15 Minuten",
         "hourly": "Stündlich",
         "daily": "Täglich"
       }

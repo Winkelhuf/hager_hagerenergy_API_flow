@@ -149,7 +149,7 @@ get_energy_history:
       selector:
         select:
           options:
-            - quarterHourly
+            - quarter_hourly
             - hourly
             - daily
           translation_key: resolution

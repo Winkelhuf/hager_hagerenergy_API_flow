@@ -75,7 +75,7 @@ SCHEMAS: dict[str, vol.Schema] = {
             **_BASE,
             vol.Required("period"): vol.In(["daily", "weekly", "monthly", "yearly", "total"]),
             vol.Optional("value"): cv.string,
-            vol.Optional("resolution"): vol.In(["quarterHourly", "hourly", "daily"]),
+            vol.Optional("resolution"): vol.In(["quarter_hourly", "hourly", "daily"]),
         }
     ),
     SERVICE_GET_DEVICE_HISTORY: vol.Schema(
@@ -176,7 +176,9 @@ async def _handle(hass: HomeAssistant, call: ServiceCall) -> ServiceResponse:
             return None
 
         if call.service == SERVICE_GET_ENERGY_HISTORY:
-            result = await api.async_get_energy(inst, data["period"], data.get("value"), tz, data.get("resolution"))
+            # Auswahlwerte in HA sind klein geschrieben, die API erwartet quarterHourly
+            resolution = {"quarter_hourly": "quarterHourly"}.get(data.get("resolution"), data.get("resolution"))
+            result = await api.async_get_energy(inst, data["period"], data.get("value"), tz, resolution)
             return {"data": result}
 
         if call.service == SERVICE_GET_DEVICE_HISTORY:
