@@ -2,8 +2,12 @@
 
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.12%2B-blue.svg)](https://www.home-assistant.io/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![Status](https://img.shields.io/badge/status-beta-orange.svg)
 
 🌐 [English](README.md) | **Deutsch**
+
+> [!WARNING]
+> **Beta (0.1.x):** Diese Integration ist neu und noch nicht auf vielen Anlagen vollständig getestet. Bis 1.0 können sich Entitäten und Verhalten noch ändern. Probleme bitte über [Issues](https://github.com/Winkelhuf/hager_hagerenergy_API_flow/issues) melden und den Diagnose-Download anhängen.
 
 Home-Assistant-Integration für die **offizielle REST-API von Hager Energy / E3/DC** ([developer.hagerenergy.com](https://developer.hagerenergy.com)). Sie nutzt einen persönlichen API-Client aus dem Kundenportal und braucht **keinen Modbus-Zugang** – sie funktioniert für Hager-flow- und E3/DC-Anlagen.
 
@@ -30,7 +34,7 @@ Home-Assistant-Integration für die **offizielle REST-API von Hager Energy / E3/
 ## 🚀 Installation
 
 ### Über HACS (benutzerdefiniertes Repository)
-1. HACS → ⋮ → **Benutzerdefinierte Repositories** → `https://github.com/Winkelhuf/hager_hagerenergy_API`, Typ **Integration**.
+1. HACS → ⋮ → **Benutzerdefinierte Repositories** → `https://github.com/Winkelhuf/hager_hagerenergy_API_flow`, Typ **Integration**.
 2. **Hager Energy API** installieren und Home Assistant **neu starten**.
 
 ### Manuell

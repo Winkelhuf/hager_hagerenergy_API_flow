@@ -4,10 +4,10 @@
   "codeowners": ["@Winkelhuf"],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/Winkelhuf/hager_hagerenergy_API",
+  "documentation": "https://github.com/Winkelhuf/hager_hagerenergy_API_flow",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/Winkelhuf/hager_hagerenergy_API/issues",
+  "issue_tracker": "https://github.com/Winkelhuf/hager_hagerenergy_API_flow/issues",
   "requirements": [],
   "version": "0.1.0"
 }
