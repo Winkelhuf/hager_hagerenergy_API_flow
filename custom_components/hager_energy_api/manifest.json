@@ -9,5 +9,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/Winkelhuf/hager_hagerenergy_API_flow/issues",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.1.1"
 }

@@ -134,7 +134,9 @@ async def _handle(hass: HomeAssistant, call: ServiceCall) -> ServiceResponse:
                     raise ServiceValidationError(translation_domain=DOMAIN, translation_key="feed_in_incomplete")
                 payload = {
                     "limitType": LIMIT_TYPE_PERCENTAGE,
-                    "limitToPercentage": round(data["percentage"], 1),
+                    "limitToPercentage": (
+                        int(data["percentage"]) if float(data["percentage"]).is_integer() else round(data["percentage"], 1)
+                    ),
                     "limitBasedOn": data["based_on"],
                 }
             await api.async_set_grid_feed_in_limit(inst, payload)

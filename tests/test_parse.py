@@ -132,3 +132,13 @@ def test_charging_stations_status_sessions_ocpp() -> None:
 def test_as_object_accepts_lists() -> None:
     assert as_object([{"values": [1]}]) == {"values": [1]}
     assert as_object("x") == {}
+
+
+def test_real_api_field_names() -> None:
+    """Abweichungen der echten API von der Spezifikation (Diagnose vom 05.12.2026)."""
+    cfg = parse_pv_config({"installedPVCapacity": 14620, "gridConnectionPower": 14620, "fuseMaxCurrent": 40,
+                           "gridFeedLimit": {"limitType": "limited_percentage", "limitToPercentage": 82,
+                                             "limitBasedOn": "pv_capacity"}})
+    assert cfg.fuse_current_rating == 40 and cfg.limit_percentage == 82
+    devs = parse_devices([{"id": "201709", "type": "home_power_station", "productName": "XCM", "paringState": "paired"}])
+    assert devs[0].pairing_state == "paired"

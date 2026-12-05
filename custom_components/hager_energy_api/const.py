@@ -5,7 +5,7 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "hager_energy_api"
-VERSION: Final = "0.1.0"
+VERSION: Final = "0.1.1"
 
 CONF_CLIENT_ID: Final = "client_id"
 CONF_CLIENT_SECRET: Final = "client_secret"
@@ -33,7 +33,7 @@ DEVICE_LIST_REFRESH = timedelta(hours=6)  # Geräte- und Ladestationslisten
 FAST_MAX_ERROR = timedelta(minutes=2)
 SLOW_MAX_ERROR = timedelta(hours=3)
 
-PV_FORECAST_DAYS: Final = 3  # heute + 2
+PV_FORECAST_DAYS: Final = 2  # heute + morgen (die API lehnt spätere Tage ab)
 
 DEVICE_TYPES: Final = frozenset({"home_power_station", "inverter", "meter", "battery", "charging_station"})
 CONSUMPTION_METER_TYPES: Final = frozenset({"consumption", "consumption_external"})

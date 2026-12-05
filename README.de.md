@@ -22,7 +22,7 @@ Home-Assistant-Integration für die **offizielle REST-API von Hager Energy** ([d
 - ⚡ **Live-Energieflüsse** alle 30 s: PV, Netz (Bezug/Einspeisung), Batterie, Verbrauch, Hausverbrauch, je Ladestation und Zähler.
 - 🧩 **Ein Home-Assistant-Gerät je API-Gerät** (Hauskraftwerk, Wechselrichter, Batterie, Zähler, Ladestation) mit Messwerten, Status und Stammdaten.
 - 🔋 **Energie-Dashboard**: Energiezähler heute, Monat, Jahr und gesamt (`total_increasing`) direkt aus der API.
-- ☀️ **Prognosen**: PV-Prognose für heute, morgen, übermorgen; AI360-Verbrauchsprognose (nur mit AI360).
+- ☀️ **Prognosen**: PV-Prognose für heute und morgen; AI360-Verbrauchsprognose (nur mit AI360).
 - 💶 **Dynamische Strompreise** für heute und morgen, als Attribute diagrammfertig (z. B. ApexCharts).
 - 🆘 **Notstrom**: Status inkl. Inselbetrieb (alle 5 min), Reserve, Verzögerung, Laden im Notstrom.
 - 🚗 **Ladestationen** (E-Mobility, laut Hager „coming soon“): Lademodus, Zustand je Ladepunkt, letzter Ladevorgang, OCPP (eigenständige Wallboxen).
@@ -98,12 +98,12 @@ Jede Teilabfrage ist einzeln abgesichert: Scheitert eine, behalten die anderen i
 | Netzbezug, Netzeinspeisung | W | aufgeteilt, immer ≥ 0 |
 | Verbrauch gesamt, Hausverbrauch, PV-Direktverbrauch | W | Hausverbrauch = Verbrauch − Ladestationen − Verbrauchszähler |
 | Batterieleistung, Batterie Ladung/Entladung, Batterie-Ladezustand | W / % | > 0 Laden, < 0 Entladen |
-| Ladestation *‹ID›* Leistung/Solarleistung, Zähler *‹ID›* Leistung | W | aus den Live-Energieflüssen |
+| Ladepunkt *‹Nr›* Leistung/Solarleistung, Zähler *‹ID›* Leistung | W | aus den Live-Energieflüssen; eine Wallbox mit zwei Ladepunkten (z. B. Witty duo) erscheint doppelt |
 | *‹Wert›* heute / gesamt (PV-Erzeugung, Verbrauch, Netzbezug, Netzeinspeisung, Batterieladung/-entladung) | kWh | fürs Energie-Dashboard |
 | *‹Wert›* Monat / Jahr, Erzeugung gesamt, Externe Erzeugung, PV-Direktverbrauch | kWh | ¹ |
-| PV-Prognose heute/morgen/übermorgen, Rest heute, aktuelle Stunde | kWh / Wh | Attribut `forecast` |
+| PV-Prognose heute/morgen, Rest heute, aktuelle Stunde | kWh / Wh | Attribut `forecast` |
 | Verbrauchsprognose heute / Rest heute (AI360) | kWh | nur mit AI360 |
-| Strompreis, Minimum/Maximum heute | EUR/kWh | Attribute `today`, `tomorrow`, `tariff`, `taxes`, `grid_fees` |
+| Strompreis, Minimum/Maximum heute | ct/kWh | Attribute `today`, `tomorrow`, `tariff`, `taxes`, `grid_fees` |
 | Installierte PV-Leistung, Netzanschlussleistung, Absicherung Hausanschluss, Einspeiselimit | W / A / % | Diagnose |
 | Anlagenstatus, Installationsdatum, Letzter Messwert | | Diagnose |
 | **Einspeiselimit setzen** | % | Number, ¹ – siehe [Schreibzugriffe](#-schreibzugriffe) |
@@ -173,7 +173,7 @@ header:
 series:
   - entity: sensor.hager_energy_strompreis   # Entitäts-ID je nach Anlagenname anpassen
     type: column
-    unit: EUR/kWh
+    unit: ct/kWh
     data_generator: |
       const all = [...(entity.attributes.today || []), ...(entity.attributes.tomorrow || [])];
       return all.map(p => [new Date(p.start).getTime(), p.price]);
@@ -199,7 +199,8 @@ Die Listen `today`, `tomorrow` und `forecast` werden **nicht im Recorder** gespe
 
 - Nur das **Produktivsystem** (`api.hagerenergy.com`) wird unterstützt.
 - **Hager-flow-Zusatzzähler** (Modbus RTU am Energiemanager) liefert die API derzeit nicht – das Datenmodell der API kennt nur Zähler am Wechselrichter (CAN-Bus). Für diese Zähler: [ha-hager-flow](https://github.com/Winkelhuf/ha-hager-flow) per Modbus.
-- Die **Einheit des Strompreises** dokumentiert Hager nicht; angenommen wird EUR/kWh (Netto, Steuern/Netzentgelte als Attribute).
+- Die API liefert den **Strompreis in ct/kWh** (netto; Steuern und Netzentgelte als Attribute, sofern geliefert). Preise für morgen gibt es erst nach der Day-Ahead-Auktion (gegen 13 Uhr) – vorher antwortet die API mit einem Fehler, den die Integration ignoriert.
+- Nach dem **Setzen des Einspeiselimits** nimmt die API den Befehl nur an (HTTP 202); die Integration liest die PV-Konfiguration nach 15 s, 1 min und 3 min erneut und schreibt eine Warnung ins Protokoll, wenn der Wert nicht angekommen ist.
 - **Abfragelimits** sind nicht dokumentiert; die Intervalle sind bewusst moderat.
 
 ---

@@ -15,7 +15,7 @@ Jede Teilabfrage ist abgesichert: Scheitert eine, behalten die anderen ihre Wert
 from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import timedelta
 import logging
 import time
@@ -108,15 +108,17 @@ class _ApiCoordinator(DataUpdateCoordinator[T], Generic[T]):
 
     # --------------------------------------------------------------- Teilabfragen
 
-    def _set_part_error(self, name: str, error: str | None) -> None:
+    def _set_part_error(self, name: str, error: str | None, quiet: bool = False) -> None:
         old = self.part_errors.get(name)
         if error is None:
             if old is not None:
                 _LOGGER.info("Hager Energy API: %s wieder in Ordnung", name)
                 self.part_errors.pop(name, None)
             return
-        if old != error:  # nur bei neuem/geändertem Fehler warnen
-            _LOGGER.warning("Hager Energy API: %s fehlgeschlagen: %s", name, error)
+        if old != error:  # nur bei neuem/geändertem Fehler melden
+            _LOGGER.log(
+                logging.DEBUG if quiet else logging.WARNING, "Hager Energy API: %s fehlgeschlagen: %s", name, error
+            )
         self.part_errors[name] = error
 
     async def _part(
@@ -126,8 +128,12 @@ class _ApiCoordinator(DataUpdateCoordinator[T], Generic[T]):
         parse: Callable[[Any], Any],
         previous: Any,
         empty: Any = None,
+        quiet: bool = False,
     ) -> tuple[Any, bool]:
-        """Eine Teilabfrage: (Ergebnis, Erfolg). 404 = keine Daten (kein Fehler)."""
+        """Eine Teilabfrage: (Ergebnis, Erfolg). 404 = keine Daten (kein Fehler).
+
+        quiet: Fehler nur im Debug-Log – für Daten, die die API oft noch nicht hat
+        (Preise von morgen vor der Auktion, Ladevorgänge „coming soon“)."""
         try:
             value = parse(await call())
         except HagerApiAuthError:
@@ -136,8 +142,8 @@ class _ApiCoordinator(DataUpdateCoordinator[T], Generic[T]):
             self._set_part_error(name, None)
             return empty, True
         except HagerApiError as err:
-            self._set_part_error(name, str(err))
-            return previous, False
+            self._set_part_error(name, str(err), quiet)
+            return (empty if quiet else previous), False
         except Exception as err:  # noqa: BLE001 – unerwartetes Format darf nichts lahmlegen
             _LOGGER.debug("Hager Energy API: %s nicht auswertbar", name, exc_info=True)
             self._set_part_error(name, f"{type(err).__name__}: {err}")
@@ -314,6 +320,8 @@ class EmobilityCoordinator(_ApiCoordinator[EmobilityData]):
                     ),
                     latest_session,
                     prev.session.get(station.id),
+                    None,
+                    quiet=True,
                 )
                 result.session[station.id] = session
             self._sessions_at = now
@@ -452,7 +460,7 @@ class HourlyCoordinator(_ApiCoordinator[HourlyData]):
         ok.append(s)
         r.prices_tomorrow, s = await self._part(
             "prices_tomorrow", lambda: self.api.async_get_prices(inst, days[1], tz), parse_prices,
-            prev.prices_tomorrow, empty_prices,
+            prev.prices_tomorrow, empty_prices, quiet=True,
         )
         ok.append(s)
         for idx, day in enumerate(days):
@@ -489,6 +497,18 @@ class HourlyCoordinator(_ApiCoordinator[HourlyData]):
         if not any(ok):
             raise HagerApiError("alle stündlichen Abfragen fehlgeschlagen: " + "; ".join(self.part_errors.values()))
         return r
+
+    async def async_refresh_pv_config(self) -> PvConfig | None:
+        """Nur die PV-Konfiguration neu lesen (z. B. nach dem Setzen des Einspeiselimits)."""
+        cfg, ok = await self._part(
+            "pv_configuration",
+            lambda: self.api.async_get_pv_configuration(self.installation_id),
+            parse_pv_config,
+            self.data.pv_config if self.data else None,
+        )
+        if ok and self.data is not None:
+            self.async_set_updated_data(replace(self.data, pv_config=cfg))
+        return cfg
 
 
 # ===================================================================== runtime

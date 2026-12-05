@@ -279,7 +279,7 @@ def parse_pv_config(data: Any) -> PvConfig | None:
     return PvConfig(
         installed_pv_capacity=_int(data.get("installedPVCapacity")),
         grid_connection_power=_int(data.get("gridConnectionPower")),
-        fuse_current_rating=_int(data.get("fuseCurrentRating")),
+        fuse_current_rating=_int(data.get("fuseCurrentRating", data.get("fuseMaxCurrent"))),
         limit_type=limit.get("limitType"),
         limit_percentage=_float(limit.get("limitToPercentage")),
         limit_based_on=limit.get("limitBasedOn"),
@@ -462,7 +462,7 @@ def parse_device(item: Any) -> ApiDevice | None:
         serial=item.get("serialNumber"),
         product=item.get("productName"),
         status=item.get("status"),
-        pairing_state=item.get("pairingState"),
+        pairing_state=item.get("pairingState") or item.get("paringState"),  # API liefert "paringState"
         installation_date=parse_time(item.get("installationDate")),
         index=_int(item.get("index")),
         details=_device_details(item),

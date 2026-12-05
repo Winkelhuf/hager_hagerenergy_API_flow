@@ -81,10 +81,10 @@
         "name": "Laatste meetwaarde"
       },
       "live_station_power": {
-        "name": "Laadpaal {station} vermogen"
+        "name": "Laadpunt {station} vermogen"
       },
       "live_station_solar_power": {
-        "name": "Laadpaal {station} zonnevermogen"
+        "name": "Laadpunt {station} zonnevermogen"
       },
       "live_meter_power": {
         "name": "Meter {meter} vermogen"
@@ -94,9 +94,6 @@
       },
       "pv_forecast_tomorrow": {
         "name": "PV-prognose morgen"
-      },
-      "pv_forecast_day_after_tomorrow": {
-        "name": "PV-prognose overmorgen"
       },
       "pv_forecast_remaining_today": {
         "name": "PV-prognose rest vandaag"

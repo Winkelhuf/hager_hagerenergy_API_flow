@@ -5,6 +5,7 @@ aktiviert, ist für die Einhaltung der Netzanschlussbedingungen selbst verantwor
 """
 from __future__ import annotations
 
+import asyncio
 import logging
 from typing import Any
 
@@ -26,11 +27,16 @@ NUMBER_TRANSLATION_KEYS = frozenset({"feed_in_limit_set"})
 
 def build_feed_in_payload(percent: float, based_on: str | None) -> dict[str, Any]:
     """Payload laut OpenAPI (GridFeedInLimit, Variante limited_percentage)."""
+    value = round(max(0.0, min(100.0, float(percent))), 1)
     return {
         "limitType": LIMIT_TYPE_PERCENTAGE,
-        "limitToPercentage": round(max(0.0, min(100.0, float(percent))), 1),
+        # ganze Zahlen als int senden (die API liefert selbst z. B. 82, nicht 82.0)
+        "limitToPercentage": int(value) if value.is_integer() else value,
         "limitBasedOn": based_on or LIMIT_BASED_ON_PV,
     }
+
+# Nach dem Setzen: so oft (Sekunden nach dem Befehl) die PV-Konfiguration nachlesen
+VERIFY_DELAYS = (15, 60, 180)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: Any, async_add_entities: AddEntitiesCallback) -> None:
@@ -73,5 +79,27 @@ class FeedInLimitNumber(HagerEnergyEntity, NumberEntity):
             raise HomeAssistantError(
                 translation_domain=DOMAIN, translation_key="write_failed", translation_placeholders={"error": str(err)}
             ) from err
-        _LOGGER.info("Einspeiselimit über die Hager Energy API auf %s %% gesetzt", payload["limitToPercentage"])
-        await self.coordinator.async_request_refresh()
+        _LOGGER.info(
+            "Hager Energy API: Einspeiselimit %s %% gesendet (Befehl angenommen), prüfe Übernahme",
+            payload["limitToPercentage"],
+        )
+        # Die API arbeitet asynchron (HTTP 202) – im Hintergrund nachlesen, ob der Wert ankommt
+        self.hass.async_create_background_task(
+            self._async_verify(float(payload["limitToPercentage"])), name=f"{self.entity_id}_verify"
+        )
+
+    async def _async_verify(self, wanted: float) -> None:
+        waited = 0
+        for delay in VERIFY_DELAYS:
+            await asyncio.sleep(delay - waited)
+            waited = delay
+            cfg = await self._rt.hourly.async_refresh_pv_config()
+            if cfg is not None and cfg.limited and cfg.limit_percentage is not None and abs(cfg.limit_percentage - wanted) < 0.05:
+                _LOGGER.info("Hager Energy API: Einspeiselimit %s %% nach %s s übernommen", wanted, delay)
+                return
+        _LOGGER.warning(
+            "Hager Energy API: Einspeiselimit %s %% wurde angenommen, ist aber nach %s s noch nicht in der "
+            "PV-Konfiguration angekommen (aktuell: %s). Ändern darf das Einspeiselimit nur ein Installateur-Zugang "
+            "mit Schreibrecht; ggf. setzt die Anlage den Wert verzögert um.",
+            wanted, VERIFY_DELAYS[-1], cfg.limit_percentage if cfg else "unbekannt",
+        )

@@ -22,7 +22,7 @@ Home Assistant integration for the **official REST API of Hager Energy** ([devel
 - ⚡ **Live energy flows** every 30 s: PV, grid (import/feed-in), battery, consumption, house consumption, per charging station and meter.
 - 🧩 **One Home Assistant device per API device** (home power station, inverter, battery, meter, charging station) with measurements, status and master data.
 - 🔋 **Energy dashboard**: energy counters today, month, year and total (`total_increasing`) straight from the API.
-- ☀️ **Forecasts**: PV forecast for today, tomorrow and the day after; AI360 consumption forecast (AI360 only).
+- ☀️ **Forecasts**: PV forecast for today and tomorrow; AI360 consumption forecast (AI360 only).
 - 💶 **Dynamic electricity prices** for today and tomorrow, chart-ready as attributes (e.g. ApexCharts).
 - 🆘 **Emergency power**: status incl. island operation (every 5 min), reserve, delay, charging during emergency power.
 - 🚗 **Charging stations** (e-mobility, "coming soon" according to Hager): charge mode, state per connector, last session, OCPP (standalone wallboxes).
@@ -98,12 +98,12 @@ Each sub-request is isolated: if one fails, the others keep their values. During
 | Grid import, Grid feed-in | W | split, always ≥ 0 |
 | Total consumption, House consumption, Direct PV consumption | W | house = consumption − charging stations − consumption meters |
 | Battery power, Battery charging/discharging, Battery state of charge | W / % | > 0 charging, < 0 discharging |
-| Charging station *‹id›* power/solar power, Meter *‹id›* power | W | from the live energy flows |
+| Charge point *‹no›* power/solar power, Meter *‹id›* power | W | from the live energy flows; a wallbox with two charge points (e.g. Witty duo) shows two |
 | *‹value›* today / total (PV production, consumption, grid import, grid feed-in, battery charge/discharge) | kWh | for the energy dashboard |
 | *‹value›* this month / this year, total production, external production, direct PV consumption | kWh | ¹ |
-| PV forecast today/tomorrow/day after, remaining today, current hour | kWh / Wh | attribute `forecast` |
+| PV forecast today/tomorrow, remaining today, current hour | kWh / Wh | attribute `forecast` |
 | Consumption forecast today / remaining today (AI360) | kWh | AI360 only |
-| Electricity price, minimum/maximum today | EUR/kWh | attributes `today`, `tomorrow`, `tariff`, `taxes`, `grid_fees` |
+| Electricity price, minimum/maximum today | ct/kWh | attributes `today`, `tomorrow`, `tariff`, `taxes`, `grid_fees` |
 | Installed PV capacity, Grid connection power, Main fuse rating, Grid feed-in limit | W / A / % | diagnostic |
 | Installation status, Installation date, Last measurement | | diagnostic |
 | **Set grid feed-in limit** | % | number, ¹ – see [Write access](#-write-access) |
@@ -171,7 +171,7 @@ header:
 series:
   - entity: sensor.hager_energy_electricity_price   # adjust to your installation name
     type: column
-    unit: EUR/kWh
+    unit: ct/kWh
     data_generator: |
       const all = [...(entity.attributes.today || []), ...(entity.attributes.tomorrow || [])];
       return all.map(p => [new Date(p.start).getTime(), p.price]);
@@ -197,7 +197,8 @@ The lists `today`, `tomorrow` and `forecast` are **not written to the recorder**
 
 - Only the **production system** (`api.hagerenergy.com`) is supported.
 - **Hager flow additional meters** (Modbus RTU at the energy manager) are currently not provided by the API – its data model only knows meters at the inverter (CAN bus). For those meters use [ha-hager-flow](https://github.com/Winkelhuf/ha-hager-flow) via Modbus.
-- The **unit of the electricity price** is not documented by Hager; EUR/kWh is assumed (net, taxes/grid fees as attributes).
+- The API delivers the **electricity price in ct/kWh** (net; taxes and grid fees as attributes when provided). Tomorrow's prices only after the day-ahead auction (around 13:00) – before that the API answers with an error, which the integration ignores.
+- After **setting the feed-in limit** the API only accepts the command (HTTP 202); the integration reads the PV configuration again after 15 s, 1 min and 3 min and logs a warning if the value has not arrived.
 - **Rate limits** are not documented; the intervals are deliberately moderate.
 
 ---

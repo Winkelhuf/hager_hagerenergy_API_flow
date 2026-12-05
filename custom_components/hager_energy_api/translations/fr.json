@@ -81,10 +81,10 @@
         "name": "Dernière mesure"
       },
       "live_station_power": {
-        "name": "Borne {station} puissance"
+        "name": "Point de charge {station} puissance"
       },
       "live_station_solar_power": {
-        "name": "Borne {station} puissance solaire"
+        "name": "Point de charge {station} puissance solaire"
       },
       "live_meter_power": {
         "name": "Compteur {meter} puissance"
@@ -94,9 +94,6 @@
       },
       "pv_forecast_tomorrow": {
         "name": "Prévision PV demain"
-      },
-      "pv_forecast_day_after_tomorrow": {
-        "name": "Prévision PV après-demain"
       },
       "pv_forecast_remaining_today": {
         "name": "Prévision PV restante aujourd'hui"

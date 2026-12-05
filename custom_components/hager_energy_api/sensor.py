@@ -43,7 +43,7 @@ from .parse import (
 )
 
 PARALLEL_UPDATES = 0
-PRICE_UNIT = "EUR/kWh"
+PRICE_UNIT = "ct/kWh"  # netKwhPrice kommt in Cent (z. B. 33.13)
 
 # --------------------------------------------------------------- Enum-Optionen
 
@@ -192,7 +192,6 @@ DEVICE_DETAIL_SENSORS: dict[str, tuple[str, str]] = {
 HOURLY_KEYS = (
     "pv_forecast_today",
     "pv_forecast_tomorrow",
-    "pv_forecast_day_after_tomorrow",
     "pv_forecast_remaining_today",
     "pv_forecast_current_hour",
     "price_current",
@@ -380,7 +379,9 @@ class LiveSensor(_Sensor):
 
 class LiveStationSensor(_Sensor):
     def __init__(self, coordinator: Any, inst: int, dinfo: Any, station_id: str, key: str) -> None:
-        super().__init__(coordinator, inst, key, f"{key}_{station_id}", dinfo, {"station": station_id})
+        # Die Live-Daten zählen die Ladepunkte ab 0 – angezeigt wird ab 1
+        label = str(int(station_id) + 1) if station_id.isdigit() else station_id
+        super().__init__(coordinator, inst, key, f"{key}_{station_id}", dinfo, {"station": label})
         self._sid = station_id
         self._field = "solar_power" if key.endswith("solar_power") else "power"
         _apply_kind(self, "power")
@@ -445,7 +446,7 @@ class HourlySensor(_Sensor):
     Die Listen in den Attributen (für Diagramme) werden nicht im Recorder gespeichert."""
 
     _unrecorded_attributes = frozenset({"forecast", "today", "tomorrow"})
-    _PV = ("pv_forecast_today", "pv_forecast_tomorrow", "pv_forecast_day_after_tomorrow")
+    _PV = ("pv_forecast_today", "pv_forecast_tomorrow")
 
     def __init__(self, coordinator: Any, inst: int, dinfo: Any, key: str) -> None:
         super().__init__(coordinator, inst, key, key, dinfo)
@@ -462,7 +463,7 @@ class HourlySensor(_Sensor):
             self._attr_icon = "mdi:solar-power-variant-outline"
         elif key.startswith("price_"):
             self._attr_native_unit_of_measurement = PRICE_UNIT
-            self._attr_suggested_display_precision = 4
+            self._attr_suggested_display_precision = 2
             self._attr_icon = "mdi:currency-eur"
         elif key == "feed_in_limit":
             self._attr_native_unit_of_measurement = PERCENTAGE
