@@ -1,4 +1,4 @@
-"""Hager Energy API – Home-Assistant-Integration für die offizielle REST-API von Hager/E3DC.
+"""Hager Energy API – Home-Assistant-Integration für die offizielle REST-API von Hager Energy.
 
 Doku der API: https://developer.hagerenergy.com
 """

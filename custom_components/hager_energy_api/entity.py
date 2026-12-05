@@ -12,7 +12,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .const import DOMAIN
 from .parse import ApiDevice, ChargingStation
 
-_MANUFACTURER = {"hager": "Hager", "e3dc": "E3/DC"}
+_MANUFACTURER = {"hager": "Hager"}
 _TYPE_MODEL = {
     "home_power_station": "Home Power Station",
     "inverter": "Inverter",

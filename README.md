@@ -9,7 +9,7 @@
 > [!WARNING]
 > **Beta (0.1.x):** This integration is new and not yet fully tested on many installations. Expect changes to entities and behaviour until 1.0. Please report problems via [Issues](https://github.com/Winkelhuf/hager_hagerenergy_API_flow/issues) and attach the diagnostics download.
 
-Home Assistant integration for the **official REST API of Hager Energy / E3/DC** ([developer.hagerenergy.com](https://developer.hagerenergy.com)). It uses a personal API client from the customer portal and needs **no Modbus access** – it works for Hager flow and E3/DC installations.
+Home Assistant integration for the **official REST API of Hager Energy** ([developer.hagerenergy.com](https://developer.hagerenergy.com)). It uses a personal API client from the customer portal and needs **no Modbus access** – for Hager flow installations.
 
 > [!NOTE]
 > For local Modbus access (every 5 s, additional meters at the energy manager, wallbox control) use the separate integration [ha-hager-flow](https://github.com/Winkelhuf/ha-hager-flow). Both can run side by side.
@@ -52,7 +52,7 @@ In the Hager flow portal ([flow.hager.com](https://flow.hager.com)) open **Recht
 ![Permission management in Hager flow: enable API access for the user](docs/images/rechteverwaltung-api-zugriff.png)
 
 ### 2. Create an API client with secret
-In the **user profile** ([flow.hager.com/user](https://flow.hager.com/user), for E3/DC [my.e3dc.com/user](https://my.e3dc.com/user)) scroll down and create an **API access**. You get a **client ID** and a **client secret**.
+In the **user profile** ([flow.hager.com/user](https://flow.hager.com/user)) scroll down and create an **API access**. You get a **client ID** and a **client secret**.
 
 In the section **API Zugang** (API access) click **+ Erstellen** (create). Access to an installation must be granted by its owner (step 1).
 
@@ -193,7 +193,7 @@ The lists `today`, `tomorrow` and `forecast` are **not written to the recorder**
 ## ⚠️ Known limitations
 
 - Only the **production system** (`api.hagerenergy.com`) is supported.
-- **Hager flow additional meters** (Modbus RTU at the energy manager) are currently not provided by the API – its data model only knows meters at the E3/DC inverter (CAN bus). For those meters use [ha-hager-flow](https://github.com/Winkelhuf/ha-hager-flow) via Modbus.
+- **Hager flow additional meters** (Modbus RTU at the energy manager) are currently not provided by the API – its data model only knows meters at the inverter (CAN bus). For those meters use [ha-hager-flow](https://github.com/Winkelhuf/ha-hager-flow) via Modbus.
 - The **unit of the electricity price** is not documented by Hager; EUR/kWh is assumed (net, taxes/grid fees as attributes).
 - **Rate limits** are not documented; the intervals are deliberately moderate.
 
@@ -205,7 +205,7 @@ This repository was developed with significant assistance from AI coding assista
 
 ## Disclaimer
 
-This integration is not affiliated with or endorsed by Hager or E3/DC. Use at your own risk.
+This integration is not affiliated with or endorsed by Hager. Use at your own risk.
 
 ## 📜 License
 

@@ -9,7 +9,7 @@
 > [!WARNING]
 > **Beta (0.1.x):** Diese Integration ist neu und noch nicht auf vielen Anlagen vollständig getestet. Bis 1.0 können sich Entitäten und Verhalten noch ändern. Probleme bitte über [Issues](https://github.com/Winkelhuf/hager_hagerenergy_API_flow/issues) melden und den Diagnose-Download anhängen.
 
-Home-Assistant-Integration für die **offizielle REST-API von Hager Energy / E3/DC** ([developer.hagerenergy.com](https://developer.hagerenergy.com)). Sie nutzt einen persönlichen API-Client aus dem Kundenportal und braucht **keinen Modbus-Zugang** – sie funktioniert für Hager-flow- und E3/DC-Anlagen.
+Home-Assistant-Integration für die **offizielle REST-API von Hager Energy** ([developer.hagerenergy.com](https://developer.hagerenergy.com)). Sie nutzt einen persönlichen API-Client aus dem Kundenportal und braucht **keinen Modbus-Zugang** – für Hager-flow-Anlagen.
 
 > [!NOTE]
 > Für den lokalen Zugriff per Modbus (alle 5 s, Zusatzzähler am Energiemanager, Wallbox-Steuerung) gibt es die getrennte Integration [ha-hager-flow](https://github.com/Winkelhuf/ha-hager-flow). Beide können parallel laufen.
@@ -52,7 +52,7 @@ Im Hager-flow-Portal ([flow.hager.com](https://flow.hager.com)) unter **Rechteve
 ![Rechteverwaltung in Hager flow: API Zugriff für den Benutzer freischalten](docs/images/rechteverwaltung-api-zugriff.png)
 
 ### 2. API-Client mit Secret anlegen
-Im **Benutzerprofil** ([flow.hager.com/user](https://flow.hager.com/user), bei E3/DC [my.e3dc.com/user](https://my.e3dc.com/user)) nach unten scrollen und einen **API-Zugang** erstellen. Angezeigt werden **Client-ID** und **Client-Secret**.
+Im **Benutzerprofil** ([flow.hager.com/user](https://flow.hager.com/user)) nach unten scrollen und einen **API-Zugang** erstellen. Angezeigt werden **Client-ID** und **Client-Secret**.
 
 Im Abschnitt **API Zugang** auf **+ Erstellen** klicken. Der Zugriff auf eine Anlage muss vom Eigentümer der Anlage freigegeben sein (Schritt 1).
 
@@ -195,7 +195,7 @@ Die Listen `today`, `tomorrow` und `forecast` werden **nicht im Recorder** gespe
 ## ⚠️ Bekannte Einschränkungen
 
 - Nur das **Produktivsystem** (`api.hagerenergy.com`) wird unterstützt.
-- **Hager-flow-Zusatzzähler** (Modbus RTU am Energiemanager) liefert die API derzeit nicht – das Datenmodell der API kennt nur Zähler am E3/DC-Wechselrichter (CAN-Bus). Für diese Zähler: [ha-hager-flow](https://github.com/Winkelhuf/ha-hager-flow) per Modbus.
+- **Hager-flow-Zusatzzähler** (Modbus RTU am Energiemanager) liefert die API derzeit nicht – das Datenmodell der API kennt nur Zähler am Wechselrichter (CAN-Bus). Für diese Zähler: [ha-hager-flow](https://github.com/Winkelhuf/ha-hager-flow) per Modbus.
 - Die **Einheit des Strompreises** dokumentiert Hager nicht; angenommen wird EUR/kWh (Netto, Steuern/Netzentgelte als Attribute).
 - **Abfragelimits** sind nicht dokumentiert; die Intervalle sind bewusst moderat.
 
@@ -207,7 +207,7 @@ Dieses Repository wurde mit umfangreicher Unterstützung durch KI-Assistenten (C
 
 ## Haftungsausschluss
 
-Diese Integration steht in keiner Verbindung zu Hager oder E3/DC und wird von ihnen nicht unterstützt. Nutzung auf eigene Gefahr.
+Diese Integration steht in keiner Verbindung zu Hager und wird von Hager nicht unterstützt. Nutzung auf eigene Gefahr.
 
 ## 📜 Lizenz
 
