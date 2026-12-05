@@ -47,7 +47,10 @@ Copy `custom_components/hager_energy_api` to `/config/custom_components/` and re
 Hager's official guide is at **[developer.hagerenergy.com](https://developer.hagerenergy.com/)** (Getting started → Onboarding / Authentication).
 
 ### 1. Allow API usage in Hager flow
-In the Hager flow portal ([flow.hager.com](https://flow.hager.com)) open **Rechteverwaltung** (permission management) and tick **API Zugriff** (API access) for the user. The write functions (e.g. feed-in limit) may additionally need the **Schreiben** (write) permission.
+In the Hager flow portal ([flow.hager.com](https://flow.hager.com)) open **Rechteverwaltung** (permission management) and tick **API Zugriff** (API access) for the user. Write functions additionally need the **Schreiben** (write) permission.
+
+> [!NOTE]
+> Not every area can be changed by every user. The **grid feed-in limit**, for example, can only be changed by an **installer** – with an owner account the integration reads the value but cannot set it. To set the feed-in limit from Home Assistant you need the API access of an installer account with API access **and** write permission for the installation.
 
 ![Permission management in Hager flow: enable API access for the user](docs/images/rechteverwaltung-api-zugriff.png)
 
@@ -131,7 +134,7 @@ Entities are only created for data the API actually returns for your installatio
 All write actions require **`confirm: true`** – nothing is sent without explicit confirmation.
 
 > [!WARNING]
-> The **grid feed-in limit** can be a requirement of your grid operator (e.g. 60/70 % rule or feed-in contract). Only change it if you are allowed to. **Delete OCPP connection** disconnects a standalone wallbox from its backend and cannot be undone. The e-mobility endpoints are still marked "coming soon" by Hager.
+> The **grid feed-in limit** can only be changed with an installer account (see setup) and can be a requirement of your grid operator (e.g. 60/70 % rule or feed-in contract). Only change it if you are allowed to. **Delete OCPP connection** disconnects a standalone wallbox from its backend and cannot be undone. The e-mobility endpoints are still marked "coming soon" by Hager.
 
 ## 🔎 Read actions
 

@@ -47,7 +47,10 @@ Den Ordner `custom_components/hager_energy_api` nach `/config/custom_components/
 Die offizielle Anleitung von Hager steht auf **[developer.hagerenergy.com](https://developer.hagerenergy.com/)** (Getting started → Onboarding / Authentication).
 
 ### 1. API-Nutzung in Hager flow erlauben
-Im Hager-flow-Portal ([flow.hager.com](https://flow.hager.com)) unter **Rechteverwaltung** beim gewünschten Benutzer **API Zugriff** anhaken. Für die Schreibfunktionen (z. B. Einspeiselimit) kann zusätzlich das Recht **Schreiben** nötig sein.
+Im Hager-flow-Portal ([flow.hager.com](https://flow.hager.com)) unter **Rechteverwaltung** beim gewünschten Benutzer **API Zugriff** anhaken. Für Schreibfunktionen braucht der Benutzer zusätzlich das Recht **Schreiben**.
+
+> [!NOTE]
+> Nicht jeder Bereich darf von jedem Benutzer geändert werden. Das **Einspeiselimit** z. B. kann nur ein **Installateur** ändern – über einen Eigentümer-Zugang liest die Integration den Wert, setzen lässt er sich nicht. Wer das Einspeiselimit über Home Assistant setzen möchte, braucht einen API-Zugang eines Installateur-Kontos mit API Zugriff **und** Schreibrecht auf die Anlage.
 
 ![Rechteverwaltung in Hager flow: API Zugriff für den Benutzer freischalten](docs/images/rechteverwaltung-api-zugriff.png)
 
@@ -131,7 +134,7 @@ Entitäten entstehen nur für Daten, die die API für deine Anlage tatsächlich 
 Alle schreibenden Dienste verlangen **`confirm: true`** – ohne ausdrückliche Bestätigung wird nichts gesendet.
 
 > [!WARNING]
-> Das **Einspeiselimit** kann eine Vorgabe deines Netzbetreibers sein (z. B. 60-/70-%-Regel oder Einspeisevertrag). Ändere es nur, wenn du das darfst. **OCPP-Verbindung löschen** trennt eine eigenständige Wallbox von ihrem Backend und lässt sich nicht rückgängig machen. Die E-Mobility-Endpunkte sind bei Hager noch als „coming soon“ markiert.
+> Das **Einspeiselimit** lässt sich nur mit einem Installateur-Zugang ändern (siehe Einrichtung) und kann eine Vorgabe deines Netzbetreibers sein (z. B. 60-/70-%-Regel oder Einspeisevertrag). Ändere es nur, wenn du das darfst. **OCPP-Verbindung löschen** trennt eine eigenständige Wallbox von ihrem Backend und lässt sich nicht rückgängig machen. Die E-Mobility-Endpunkte sind bei Hager noch als „coming soon“ markiert.
 
 ## 🔎 Lesende Dienste
 
