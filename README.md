@@ -30,7 +30,7 @@ Home Assistant integration for the **official REST API of Hager Energy / E3/DC**
 ## 🚀 Installation
 
 ### Via HACS (custom repository)
-1. HACS → ⋮ → **Custom repositories** → `https://github.com/Winkelhuf/ha-hager-energy-api`, type **Integration**.
+1. HACS → ⋮ → **Custom repositories** → `https://github.com/Winkelhuf/hager_hagerenergy_API`, type **Integration**.
 2. Install **Hager Energy API** and **restart** Home Assistant.
 
 ### Manual
