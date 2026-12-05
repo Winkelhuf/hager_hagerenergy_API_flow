@@ -44,11 +44,24 @@ Copy `custom_components/hager_energy_api` to `/config/custom_components/` and re
 
 ## ⚙️ Setup
 
-1. In the customer portal ([flow.hager.com/user](https://flow.hager.com/user) or [my.e3dc.com/user](https://my.e3dc.com/user)) create a **personal API client**. Copy the **client secret** from the popup right away – it is shown only once (store it e.g. in a password manager).
-2. **Settings → Devices & Services → Add integration → Hager Energy API**.
-3. Enter **client ID** and **client secret**. If the client can access several installations, pick one; add each further installation as its own entry.
+Hager's official guide is at **[developer.hagerenergy.com](https://developer.hagerenergy.com/)** (Getting started → Onboarding / Authentication).
 
-If the API later rejects the credentials (client deleted or renewed in the portal), Home Assistant asks you to **sign in again**.
+### 1. Allow API usage in Hager flow
+In the Hager flow portal ([flow.hager.com](https://flow.hager.com)) open **Rechteverwaltung** (permission management) and tick **API Zugriff** (API access) for the user. The write functions (e.g. feed-in limit) may additionally need the **Schreiben** (write) permission.
+
+![Permission management in Hager flow: enable API access for the user](docs/images/rechteverwaltung-api-zugriff.png)
+
+### 2. Create an API client with secret
+In the **user profile** ([flow.hager.com/user](https://flow.hager.com/user), for E3/DC [my.e3dc.com/user](https://my.e3dc.com/user)) scroll down and create an **API access**. You get a **client ID** and a **client secret**.
+
+> [!IMPORTANT]
+> The **client secret is shown only once** when it is created – store it safely right away, e.g. in a password manager. If it is lost, delete the API access in the profile and create a new one; then sign in to Home Assistant with the new client ID and secret.
+
+### 3. Set up in Home Assistant
+1. **Settings → Devices & Services → Add integration → Hager Energy API**.
+2. Enter **client ID** and **client secret**. If the client can access several installations, pick one; add each further installation as its own entry.
+
+If the API later rejects the credentials (API access deleted or renewed in the portal), Home Assistant asks you to **sign in again** – enter the new client ID and secret there.
 
 ---
 

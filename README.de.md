@@ -44,11 +44,24 @@ Den Ordner `custom_components/hager_energy_api` nach `/config/custom_components/
 
 ## ⚙️ Einrichtung
 
-1. Im Kundenportal ([flow.hager.com/user](https://flow.hager.com/user) bzw. [my.e3dc.com/user](https://my.e3dc.com/user)) einen **persönlichen API-Client** anlegen. Das **Client-Secret** sofort aus dem Popup übernehmen – es wird nur einmal angezeigt (z. B. im Passwortmanager ablegen).
-2. **Einstellungen → Geräte & Dienste → Integration hinzufügen → Hager Energy API**.
-3. **Client-ID** und **Client-Secret** eintragen. Hat der Client Zugriff auf mehrere Anlagen, wählst du eine aus; jede weitere Anlage fügst du als eigenen Eintrag hinzu.
+Die offizielle Anleitung von Hager steht auf **[developer.hagerenergy.com](https://developer.hagerenergy.com/)** (Getting started → Onboarding / Authentication).
 
-Lehnt die API die Zugangsdaten später ab (Client im Portal gelöscht oder erneuert), fordert Home Assistant zur **erneuten Anmeldung** auf.
+### 1. API-Nutzung in Hager flow erlauben
+Im Hager-flow-Portal ([flow.hager.com](https://flow.hager.com)) unter **Rechteverwaltung** beim gewünschten Benutzer **API Zugriff** anhaken. Für die Schreibfunktionen (z. B. Einspeiselimit) kann zusätzlich das Recht **Schreiben** nötig sein.
+
+![Rechteverwaltung in Hager flow: API Zugriff für den Benutzer freischalten](docs/images/rechteverwaltung-api-zugriff.png)
+
+### 2. API-Client mit Secret anlegen
+Im **Benutzerprofil** ([flow.hager.com/user](https://flow.hager.com/user), bei E3/DC [my.e3dc.com/user](https://my.e3dc.com/user)) nach unten scrollen und einen **API-Zugang** erstellen. Angezeigt werden **Client-ID** und **Client-Secret**.
+
+> [!IMPORTANT]
+> Das **Client-Secret wird nur ein einziges Mal** beim Erstellen angezeigt – sofort sicher ablegen, z. B. im Passwortmanager. Ist es verloren gegangen, den API-Zugang im Profil löschen und einen neuen anlegen; mit der neuen Client-ID und dem neuen Secret meldest du dich dann in Home Assistant an.
+
+### 3. In Home Assistant einrichten
+1. **Einstellungen → Geräte & Dienste → Integration hinzufügen → Hager Energy API**.
+2. **Client-ID** und **Client-Secret** eintragen. Hat der Client Zugriff auf mehrere Anlagen, wählst du eine aus; jede weitere Anlage fügst du als eigenen Eintrag hinzu.
+
+Lehnt die API die Zugangsdaten später ab (API-Zugang im Portal gelöscht oder erneuert), fordert Home Assistant zur **erneuten Anmeldung** auf – dort die neue Client-ID und das neue Secret eintragen.
 
 ---
 
